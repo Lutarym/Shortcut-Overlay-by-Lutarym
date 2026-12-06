@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+build/
+dist/
+*.dmg
+*.zip
+xcuserdata/
+.build/
+*.xcworkspace/xcuserdata/
+DerivedData/
+
+# Windows
+bin/
+obj/
+*.exe
+.vs/
+*.user

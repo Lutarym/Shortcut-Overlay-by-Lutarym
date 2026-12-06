@@ -1,0 +1,66 @@
+Shortcut Overlay by Lutarym – Installation (macOS 12 oder neuer)
+=================================================================
+
+Über diese App
+--------------
+Entwickelt von Lutarym. Open Source unter der MIT-Lizenz (© 2026 Lutarym).
+Quellcode, Lizenz und Fehler melden:
+  https://github.com/Lutarym/Shortcut-Overlay-by-Lutarym
+
+HAFTUNGSAUSSCHLUSS: Diese Software wird ohne Gewähr bereitgestellt. Für die
+Richtigkeit und Vollständigkeit der angezeigten Tastenkürzel wird keine Garantie
+übernommen. Nutzung auf eigene Gefahr.
+
+Datenschutz: Die Bedienungshilfen-Freigabe wird nur lokal genutzt (Menüs der
+aktiven App lesen, Modifier-Tasten erkennen). Es werden keine Daten gesendet,
+die App baut keine Netzwerkverbindung auf.
+
+In der App: Menüleisten-Symbol (⌘) > „Über Shortcut Overlay …“ zeigt Version,
+Lizenz, Links und diese Hinweise.
+
+Welche Datei für welchen Mac?
+-----------------------------
+Menü  > „Über diesen Mac“ öffnen:
+  • Steht dort „Chip Apple M…“ (M1, M2, M3 …)  → Apple Silicon:
+        ShortcutOverlay-AppleSilicon.dmg  (oder ShortcutOverlay-AppleSilicon-app.zip)
+  • Steht dort „Prozessor … Intel …“            → Intel:
+        ShortcutOverlay-Intel.dmg         (oder ShortcutOverlay-Intel-app.zip)
+  Hinweis Intel-Version: macOS 12.3 oder neuer empfohlen.
+
+Installation
+------------
+1. Die passende .dmg-Datei (siehe oben) doppelklicken.
+2. Im geöffneten Fenster „ShortcutOverlay.app“ auf den Ordner „Programme“ ziehen.
+   (Alternativ: die passende …-app.zip entpacken und die App in den Ordner Programme legen.)
+3. Programme > ShortcutOverlay öffnen.
+
+Erster Start
+------------
+Die App ist nicht von Apple notarisiert. macOS meldet deshalb beim ersten Öffnen,
+dass die App nicht überprüft werden kann. So öffnest du sie trotzdem:
+  • Meldung mit „Fertig“ / „OK“ schließen.
+  • Systemeinstellungen > Datenschutz & Sicherheit öffnen, nach unten scrollen
+    und bei „ShortcutOverlay“ auf „Dennoch öffnen“ klicken, dann bestätigen.
+  • Bei älteren macOS-Versionen (bis macOS 14) geht auch: Rechtsklick auf die App > Öffnen.
+
+Bedienungshilfen-Freigabe
+-------------------------
+Damit die App die Tastenkürzel der Menüleiste lesen kann:
+  • Systemeinstellungen > Datenschutz & Sicherheit > Bedienungshilfen öffnen
+  • Schalter bei „ShortcutOverlay“ einschalten
+    (fehlt der Eintrag: die App aus dem Ordner Programme in die Liste ziehen)
+  • App einmal beenden und neu öffnen.
+Im Menü (⌘-Symbol in der Menüleiste) steht dann „✓ Bedienungshilfen-Zugriff erteilt“.
+
+Autostart
+---------
+Beim ersten Start fragt die App, ob sie beim Anmelden automatisch starten soll.
+Später änderbar im Menü (⌘-Symbol in der Menüleiste) > „Beim Anmelden starten“.
+Ab macOS 13 erscheint sie dann unter Systemeinstellungen > Allgemein > Anmeldeobjekte.
+Tipp: Autostart erst einschalten, wenn die App im Ordner Programme liegt.
+
+Benutzung
+---------
+⌘, ⌥, ⌃ oder fn kurz gedrückt halten: Es erscheint ein Fenster mit allen Kürzeln
+für genau diese Tastenkombination. Im Menüleisten-Menü lassen sich Position,
+Design (6 Varianten), Verzögerung und weitere Optionen einstellen.

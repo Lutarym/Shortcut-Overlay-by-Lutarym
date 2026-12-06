@@ -1,0 +1,20 @@
+Shortcut Overlay by Lutarym – alle Dateien
+==========================================
+
+installer/mac/
+  ShortcutOverlay-AppleSilicon.dmg (+ -app.zip)  -> Macs mit Apple-Chip (M1 und neuer)
+  ShortcutOverlay-Intel.dmg (+ -app.zip)         -> Macs mit Intel-Prozessor (macOS 12.3+ empfohlen)
+  INSTALLATION.txt                               -> Installationsanleitung Mac
+
+installer/windows/
+  ShortcutOverlay-Setup-1.0.0.exe                -> Windows 10/11 (x64)
+
+quellcode/
+  Kompletter Inhalt für das GitHub-Repo
+  https://github.com/Lutarym/Shortcut-Overlay-by-Lutarym
+  (macos/, windows/, .github/, README.md, LICENSE, CHANGELOG.md, docs/RELEASE.md)
+  Die Installer gehören NICHT ins Repo, sondern als Anhänge in ein GitHub-Release
+  (Anleitung: quellcode/docs/RELEASE.md).
+
+Open Source unter der MIT-Lizenz. © 2026 Lutarym.
+Ohne Gewähr – keine Garantie auf Richtigkeit oder Vollständigkeit der Tastenkürzel.
