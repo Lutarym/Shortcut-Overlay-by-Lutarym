@@ -26,7 +26,7 @@ InstallDir "$LOCALAPPDATA\Programs\ShortcutOverlay"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 SetCompressorDictSize 64
-BrandingText "${APPNAME} ${VERSION} · Open Source (MIT)"
+BrandingText "${APPNAME} ${VERSION} · Open Source (GPL-3.0)"
 
 VIProductVersion "${VERSION}.0"
 VIAddVersionKey "ProductName" "${APPNAME}"
@@ -34,12 +34,12 @@ VIAddVersionKey "CompanyName" "${PUBLISHER}"
 VIAddVersionKey "FileDescription" "${APPNAME} Setup"
 VIAddVersionKey "FileVersion" "${VERSION}"
 VIAddVersionKey "ProductVersion" "${VERSION}"
-VIAddVersionKey "LegalCopyright" "MIT License, (c) 2026 ${PUBLISHER}"
+VIAddVersionKey "LegalCopyright" "GPL-3.0, (c) 2026 ${PUBLISHER}"
 
 !define MUI_ICON "..\src\app.ico"
 !define MUI_UNICON "..\src\app.ico"
 !define MUI_ABORTWARNING
-!define MUI_WELCOMEPAGE_TEXT "Shortcut Overlay zeigt die Tastenkürzel der gerade gehaltenen Kombination (Strg, Alt, Win, Umschalt).$\r$\n$\r$\nOpen Source von ${PUBLISHER} unter der MIT-Lizenz:$\r$\n${URL}$\r$\n$\r$\nDie Software wird ohne Gewähr bereitgestellt; für die Richtigkeit der angezeigten Kürzel wird keine Garantie übernommen.$\r$\n$\r$\nDie Installation braucht keine Administratorrechte."
+!define MUI_WELCOMEPAGE_TEXT "Shortcut Overlay zeigt die Tastenkürzel der gerade gehaltenen Kombination (Strg, Alt, Win, Umschalt).$\r$\n$\r$\nOpen Source von ${PUBLISHER} unter der GPL-3.0:$\r$\n${URL}$\r$\n$\r$\nDie Software wird ohne Gewähr bereitgestellt; für die Richtigkeit der angezeigten Kürzel wird keine Garantie übernommen.$\r$\n$\r$\nDie Installation braucht keine Administratorrechte."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${EXENAME}"
 !define MUI_FINISHPAGE_RUN_PARAMETERS "--first-run"
 !define MUI_FINISHPAGE_RUN_TEXT "Shortcut Overlay jetzt starten"

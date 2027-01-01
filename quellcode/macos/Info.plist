@@ -19,7 +19,7 @@
     <key>LSMinimumSystemVersion</key>
     <string>12.0</string>
     <key>NSHumanReadableCopyright</key>
-    <string>© 2026 Lutarym · MIT-Lizenz</string>
+    <string>© 2026 Lutarym · GPL-3.0</string>
     <key>LSUIElement</key>
     <true/>
     <key>NSHighResolutionCapable</key>

@@ -10,20 +10,19 @@ namespace ShortcutOverlay
 {
     public sealed class AboutWindow : Window
     {
-        public const string Version = "1.0.0";
+        public static readonly string Version = typeof(AboutWindow).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
         public const string Author = "Lutarym";
         public const string RepoUrl = "https://github.com/Lutarym/Shortcut-Overlay-by-Lutarym.git";
         public const string RepoWeb = "https://github.com/Lutarym/Shortcut-Overlay-by-Lutarym";
 
-        public const string License = @"MIT License
-
+        public const string License = @"Shortcut Overlay
 Copyright (c) 2026 Lutarym
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the ""Software""), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 3.
 
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-THE SOFTWARE IS PROVIDED ""AS IS"", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.";
+You should have received a copy of the GNU General Public License along with this program. If not, see <https://www.gnu.org/licenses/>.";
 
         static AboutWindow open;
 
@@ -65,7 +64,7 @@ THE SOFTWARE IS PROVIDED ""AS IS"", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMP
             sp.Children.Add(Para("Hältst du Strg, Alt oder Win kurz gedrückt, zeigt Shortcut Overlay die Tastenkürzel genau dieser Kombination: aus den Menüs der aktiven App (soweit Windows sie preisgibt), aus eingebauten Listen für bekannte Programme und systemweite Windows-Kürzel. Umschalt zählt als Teil der Kombination."));
 
             sp.Children.Add(Heading("Herkunft & Open Source"));
-            var p = Para($"Shortcut Overlay ist ein Open-Source-Projekt von {Author}, veröffentlicht unter der MIT-Lizenz. Es gibt auch eine Version für macOS. Quellcode, Fehlermeldungen und neue Versionen: ");
+            var p = Para($"Shortcut Overlay ist ein Open-Source-Projekt von {Author}, veröffentlicht unter der GPL-3.0. Es gibt auch eine Version für macOS. Quellcode, Fehlermeldungen und neue Versionen: ");
             var link = new Hyperlink(new Run(RepoUrl)) { NavigateUri = new Uri(RepoWeb) };
             link.RequestNavigate += (s, e) => Open(RepoWeb);
             p.Inlines.Add(link);

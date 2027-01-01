@@ -32,27 +32,19 @@ enum AppInfo {
     """
 
     static let license = """
-    MIT License
-
+    Shortcut Overlay
     Copyright (c) 2026 Lutarym
 
-    Permission is hereby granted, free of charge, to any person obtaining a copy
-    of this software and associated documentation files (the "Software"), to deal
-    in the Software without restriction, including without limitation the rights
-    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-    copies of the Software, and to permit persons to whom the Software is
-    furnished to do so, subject to the following conditions:
+    This program is free software: you can redistribute it and/or modify it under
+    the terms of the GNU General Public License as published by the Free Software
+    Foundation, version 3.
 
-    The above copyright notice and this permission notice shall be included in all
-    copies or substantial portions of the Software.
+    This program is distributed in the hope that it will be useful, but WITHOUT
+    ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+    FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-    SOFTWARE.
+    You should have received a copy of the GNU General Public License along with
+    this program. If not, see <https://www.gnu.org/licenses/>.
     """
 }
 
@@ -78,7 +70,7 @@ struct AboutView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             section("Open Source") {
-                Text("Open Source unter der MIT-Lizenz. Der Quellcode ist frei einsehbar.")
+                Text("Open Source unter der GPL-3.0. Der Quellcode ist frei einsehbar.")
                     .fixedSize(horizontal: false, vertical: true)
                 Button("Lizenz anzeigen …", action: onShowLicense)
             }
@@ -107,7 +99,7 @@ struct AboutView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            Text("© 2026 Lutarym · MIT-Lizenz").font(.footnote).foregroundColor(.secondary)
+            Text("© 2026 Lutarym · GPL-3.0").font(.footnote).foregroundColor(.secondary)
         }
         .padding(22)
         .frame(width: 460, alignment: .leading)
@@ -153,7 +145,7 @@ final class AboutWindowController {
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 620, height: 400),
                              styleMask: [.titled, .closable],
                              backing: .buffered, defer: false)
-            w.title = "Lizenz – Shortcut Overlay (MIT)"
+            w.title = "Lizenz – Shortcut Overlay (GPL-3.0)"
             w.contentView = NSHostingView(rootView: LicenseView())
             w.isReleasedWhenClosed = false
             w.center()

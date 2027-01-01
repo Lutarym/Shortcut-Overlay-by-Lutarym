@@ -1,5 +1,8 @@
 # Changelog
 
+## Lizenz – 2027-01-01
+- Ab Release 1.2 steht die App unter der GPL-3.0 statt der MIT-Lizenz, auch im Über-Fenster
+
 ## Windows 1.0.0 – 2026-12-06
 - Erste Windows-Version (Windows 10/11, x64): Overlay beim Halten von Strg, Alt oder Win mit den Kürzeln genau dieser Kombination
 - Kürzel aus Menüs und Bedienelementen der aktiven App, eingebaute Listen für gängige Programme, systemweite Kürzel, AltGr-Sonderzeichen

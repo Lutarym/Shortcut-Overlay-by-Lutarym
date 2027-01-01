@@ -3,7 +3,7 @@ Shortcut Overlay by Lutarym – Installation (macOS 12 oder neuer)
 
 Über diese App
 --------------
-Entwickelt von Lutarym. Open Source unter der MIT-Lizenz (© 2026 Lutarym).
+Entwickelt von Lutarym. Open Source unter der GPL-3.0 (© 2026 Lutarym).
 Quellcode, Lizenz und Fehler melden:
   https://github.com/Lutarym/Shortcut-Overlay-by-Lutarym
 

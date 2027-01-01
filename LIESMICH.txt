@@ -16,5 +16,5 @@ quellcode/
   Die Installer gehören NICHT ins Repo, sondern als Anhänge in ein GitHub-Release
   (Anleitung: quellcode/docs/RELEASE.md).
 
-Open Source unter der MIT-Lizenz. © 2026 Lutarym.
+Open Source unter der GPL-3.0. © 2026 Lutarym.
 Ohne Gewähr – keine Garantie auf Richtigkeit oder Vollständigkeit der Tastenkürzel.

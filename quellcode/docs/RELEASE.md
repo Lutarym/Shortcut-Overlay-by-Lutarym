@@ -59,7 +59,7 @@ Beim Push fragt Git nach Benutzername und Passwort: als Passwort ein *Personal A
    - `ShortcutOverlay-Intel-app.zip`
    - `ShortcutOverlay-Setup-1.0.0.exe` (Windows-Installer)
 
-   Den Windows-Installer baut außerdem der GitHub-Workflow `.github/workflows/windows.yml` automatisch (dann mit der Tag-Version im Namen, z. B. `ShortcutOverlay-Setup-1.2.exe`) und hängt ihn an, sobald der Tag `v1.2` gepusht bzw. das Release veröffentlicht wird. Hast du ihn schon manuell angehängt, ist das kein Problem.
+   Den Windows-Installer baut außerdem der GitHub-Workflow `.github/workflows/build.yml` automatisch (dann mit der Tag-Version im Namen, z. B. `ShortcutOverlay-Setup-1.2.exe`) und hängt ihn an, sobald der Tag `v1.2` gepusht bzw. das Release veröffentlicht wird. Hast du ihn schon manuell angehängt, ist das kein Problem.
 6. Optional die `INSTALLATION.txt` mit anhängen.
 7. **Publish release**.
 

@@ -8,7 +8,7 @@ Kleine Tray-App für Windows 10/11 (x64). Hältst du **Strg**, **Alt** oder **Wi
 - Tippst du ein Kürzel normal (z. B. Strg+C), erscheint nichts: Das Fenster kommt erst nach einer kurzen Verzögerung (Standard 0,6 s) und verschwindet bei jeder anderen Taste oder einem Mausklick.
 - Wurde das Fenster angezeigt, öffnet das Loslassen von Win bzw. Alt nicht das Startmenü bzw. die Menüleiste.
 
-Windows-Pendant zur macOS-Version im selben Repository. Open Source von **Lutarym** unter der MIT-Lizenz.
+Windows-Pendant zur macOS-Version im selben Repository. Open Source von **Lutarym** unter der GPL-3.0.
 
 ## Installation
 
@@ -51,7 +51,7 @@ makensis -DVERSION=1.0.0 -DSRCDIR=..\publish -DOUTFILE=..\dist\ShortcutOverlay-S
 
 Unter Linux/macOS geht es mit `./build.sh` (Cross-Build; das .NET SDK muss das Paket `Microsoft.NET.Sdk.WindowsDesktop` enthalten, wie die offiziellen SDKs von Microsoft).
 
-Per GitHub Actions: Der Workflow `.github/workflows/windows.yml` baut den Installer bei jedem Push und hängt ihn bei einem Tag `v*` an ein Release.
+Per GitHub Actions: Der Workflow `.github/workflows/build.yml` baut den Installer bei jedem Push und hängt ihn bei einem Tag `v*` an ein Release.
 
 ## Dateien
 

@@ -8,4 +8,4 @@ Kleine App für **macOS** und **Windows**. Hältst du eine Sondertaste wie ⌘ o
 - **Installation auf dem Mac:** [installer/mac/INSTALLATION.txt](installer/mac/INSTALLATION.txt)
 - **Installationsdateien:** [installer/](installer/)
 
-Open Source unter der [MIT-Lizenz](LICENSE). © 2026 Lutarym.
+Open Source unter der [GPL-3.0](LICENSE). © 2026 Lutarym.

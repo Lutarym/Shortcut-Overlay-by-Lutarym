@@ -95,7 +95,7 @@ Die Bedienungshilfen-Freigabe wird **nur lokal** genutzt: zum Lesen der Menüs d
 
 Die Windows-Version (Windows 10/11, x64) liegt in [`windows/`](windows/): Tray-App, die beim Halten von **Strg**, **Alt** oder **Win** die Kürzel genau dieser Kombination zeigt (Umschalt zählt mit). Installation über `ShortcutOverlay-Setup-<Version>.exe` aus den Releases; Details, Bauanleitung und Grenzen in [`windows/README.md`](windows/README.md).
 
-Der GitHub-Workflow [`.github/workflows/windows.yml`](../.github/workflows/windows.yml) baut den Windows-Installer automatisch und hängt ihn an das Release, sobald ein Tag `v*` gepusht wird.
+Der GitHub-Workflow [`.github/workflows/build.yml`](../.github/workflows/build.yml) baut den Windows-Installer und die Mac-Dateien automatisch und hängt sie an das Release, sobald ein Tag `v*` gepusht wird.
 
 ## Haftungsausschluss
 
@@ -103,7 +103,7 @@ Diese Software wird **ohne Gewähr** bereitgestellt. Für die Richtigkeit und Vo
 
 ## Lizenz & Autor
 
-Open Source unter der [MIT-Lizenz](LICENSE). © 2026 **Lutarym**.
+Open Source unter der [GPL-3.0](LICENSE). © 2026 **Lutarym**.
 Fehler und Wünsche bitte als [Issue](https://github.com/Lutarym/Shortcut-Overlay-by-Lutarym/issues) melden.
 
 ---
@@ -119,4 +119,4 @@ Fehler und Wünsche bitte als [Issue](https://github.com/Lutarym/Shortcut-Overla
 - **Requirements:** macOS 12 or later (Intel: 12.3+ recommended).
 - **Privacy:** Accessibility access is used locally only; no data is sent, no network connections.
 - **Disclaimer:** Provided "as is", without warranty. No guarantee is given that the displayed shortcuts are correct or complete.
-- **License:** MIT, © 2026 Lutarym.
+- **License:** GPL-3.0, © 2026 Lutarym.
