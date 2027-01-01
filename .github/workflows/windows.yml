@@ -18,14 +18,16 @@ jobs:
       run:
         working-directory: quellcode/windows
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '8.0.x'
       - name: Version bestimmen
         shell: bash
         run: |
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF#refs/tags/v}"; else V="1.0.0"; fi
+          # Der Installer braucht drei Stellen, aus v1.2 wird 1.2.0
+          [[ "$V" =~ ^[0-9]+\.[0-9]+$ ]] && V="$V.0"
           echo "VERSION=$V" >> "$GITHUB_ENV"
       - name: App veröffentlichen
         run: dotnet publish src/ShortcutOverlay.csproj -c Release -r win-x64 --self-contained true -p:Version=${{ env.VERSION }} -o publish
@@ -33,7 +35,9 @@ jobs:
         run: choco install nsis -y --no-progress
       - name: Installer bauen
         working-directory: quellcode/windows/installer
-        run: '& "C:\Program Files (x86)\NSIS\makensis.exe" -DVERSION=${{ env.VERSION }} -DSRCDIR=..\publish -DOUTFILE=..\dist\ShortcutOverlay-Setup-${{ env.VERSION }}.exe installer.nsi'
+        run: |
+          New-Item -ItemType Directory -Force ..\dist | Out-Null
+          & "C:\Program Files (x86)\NSIS\makensis.exe" "-DVERSION=${{ env.VERSION }}" "-DSRCDIR=..\publish" "-DOUTFILE=..\dist\ShortcutOverlay-Setup-${{ env.VERSION }}.exe" installer.nsi
       - uses: actions/upload-artifact@v4
         with:
           name: ShortcutOverlay-Windows
