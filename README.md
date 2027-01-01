@@ -6,6 +6,6 @@ Kleine App für **macOS** und **Windows**. Hältst du eine Sondertaste wie ⌘ o
 
 - **Beschreibung, Bedienung und Bauanleitung:** [quellcode/README.md](quellcode/README.md)
 - **Installation auf dem Mac:** [installer/mac/INSTALLATION.txt](installer/mac/INSTALLATION.txt)
-- **Installationsdateien:** [installer/](installer/)
+- **Installationsdateien:** im neuesten [Release](https://github.com/Lutarym/Shortcut-Overlay-by-Lutarym/releases/latest)
 
 Open Source unter der [GPL-3.0](LICENSE). © 2026 Lutarym.
