@@ -1,122 +1,106 @@
 # Shortcut Overlay by Lutarym
 
-Kleine App für **macOS** und **Windows**. Auf dem Mac: Hältst du **⌘ Command**, **⌥ Option**, **⌃ Control** oder **fn** kurz gedrückt, erscheint ein Fenster mit allen Tastenkürzeln **genau dieser** Tastenkombination – passend zur App, die gerade vorne ist. Unter Windows funktioniert es genauso mit **Strg**, **Alt** und **Win** (siehe [Windows](#windows)).
+**English** · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md)
 
-*English summary below.*
+Small app for **macOS** and **Windows**. On the Mac: hold **⌘ Command**, **⌥ Option**, **⌃ Control** or **fn** briefly and a window appears with all shortcuts for **exactly this** key combination, matching the app that is currently in front. On Windows it works the same way with **Ctrl**, **Alt** and **Win** (see [Windows](#windows)).
 
-![Über-Fenster](docs/ueber-fenster.png)
+![About window](docs/ueber-fenster.png)
 
-<!-- Weitere Screenshots: Bilder in docs/ ablegen und hier einbinden, z. B. ![Overlay](docs/overlay.png) -->
+## Features
 
-## Funktionen
-
-- **Genaue Kombination:** ⌘ allein zeigt nur ⌘-Kürzel (⌘C, ⌘V …), keine ⌥⌘- oder ⇧⌘-Kürzel. Drückst du zusätzlich ⌥, wechselt die Anzeige sofort zu den ⌥⌘-Kürzeln. Dasselbe gilt für ⌃⌘, ⌃⌥, fn usw.
-- **⇧ Shift zählt mit** (⇧⌘ zeigt z. B. die Bildschirmfoto-Kürzel), löst das Fenster allein aber nicht aus.
-- **Drei Quellen für Kürzel:**
-  1. Menüleiste der aktiven App, live über die Bedienungshilfen-Schnittstelle gelesen, gegliedert nach Menü (Ablage, Bearbeiten …)
-  2. Liste systemweiter Kürzel (Spotlight, Bildschirmfotos, Mission Control, Textnavigation …), erweiterbar in `macos/Sources/SystemShortcuts.swift`
-  3. ⌥-Sonderzeichen aus deinem aktuellen Tastaturlayout (deutsch z. B. ⌥L = @, ⌥E = €)
-- **Position:** Mitte, oben/unten Mitte, die vier Ecken, am Mauszeiger oder eine eigene Position
-- **6 Designs:** Glas, Dunkel, Hell, Kompakt, Farbig, Terminal
-- **Autostart:** „Beim Anmelden starten“ im ⌘-Menü; beim ersten Start fragt die App einmal danach.
-- **Einstellbare Verzögerung** (Sofort bis 1,5 s). Das Fenster verschwindet, sobald du eine andere Taste oder die Maus benutzt – beim normalen Tippen von ⌘C blitzt also nichts auf.
+- **Exact combination:** ⌘ alone only shows ⌘ shortcuts (⌘C, ⌘V …), no ⌥⌘ or ⇧⌘ shortcuts. If you also press ⌥, the display switches to the ⌥⌘ shortcuts immediately. The same applies to ⌃⌘, ⌃⌥, fn and so on.
+- **⇧ Shift counts too** (⇧⌘ shows the screenshot shortcuts, for example) but does not open the window on its own.
+- **Three sources of shortcuts:**
+  1. Menu bar of the active app, read live through the Accessibility interface and grouped by menu (File, Edit …)
+  2. List of system-wide shortcuts (Spotlight, screenshots, Mission Control, text navigation …), extendable in `macos/Sources/SystemShortcuts.swift`
+  3. ⌥ special characters from your current keyboard layout (on a German layout, for example, ⌥L = @, ⌥E = €)
+- **Position:** centre, top/bottom centre, the four corners, at the mouse pointer or a custom position
+- **6 designs:** Glass, Dark, Light, Compact, Colourful, Terminal
+- **Four languages:** German, English, French and Japanese. The system language applies; all other languages get English.
+- **Open at login:** “Open at login” in the ⌘ menu; the app asks once on first start.
+- **Adjustable delay** (immediately up to 1.5 s). The window disappears as soon as you use another key or the mouse, so nothing flashes up when you type ⌘C normally.
 
 ## Download
 
-Fertige Installationsdateien gibt es unter **[Releases](https://github.com/Lutarym/Shortcut-Overlay-by-Lutarym/releases)**:
+Ready-made installation files are available under **[Releases](https://github.com/Lutarym/Shortcut-Overlay-by-Lutarym/releases)**:
 
-| Dein Mac | Datei |
+| Your computer | File |
 |---|---|
-| Apple Silicon ( › Über diesen Mac: „Chip Apple M…“) | `ShortcutOverlay-AppleSilicon.dmg` (oder `…-app.zip`) |
-| Intel ( › Über diesen Mac: „Prozessor … Intel“) | `ShortcutOverlay-Intel.dmg` (oder `…-app.zip`) |
+| Apple silicon ( › About This Mac: “Chip Apple M…”) | `ShortcutOverlay-AppleSilicon.dmg` (or `…-app.zip`) |
+| Intel ( › About This Mac: “Processor … Intel”) | `ShortcutOverlay-Intel.dmg` (or `…-app.zip`) |
+| Windows 10/11 (x64) | `ShortcutOverlay-Setup-<version>.exe` |
 
-| Windows 10/11 (x64) | `ShortcutOverlay-Setup-1.0.0.exe` |
+Mac: open the DMG and drag **ShortcutOverlay.app** into the **Applications** folder.
 
-Mac: DMG öffnen und **ShortcutOverlay.app** in den Ordner **Programme** ziehen.
+**The app is not notarised by Apple.** When it is first opened, macOS reports that the app cannot be checked. In that case close the message, open *System Settings › Privacy & Security*, scroll down and click **Open Anyway** next to “ShortcutOverlay” (up to macOS 14 you can also right-click the app › Open).
 
-**Die App ist nicht von Apple notarisiert.** Beim ersten Öffnen meldet macOS, dass die App nicht überprüft werden kann. Dann: Meldung schließen, *Systemeinstellungen › Datenschutz & Sicherheit* öffnen, nach unten scrollen und bei „ShortcutOverlay“ auf **Dennoch öffnen** klicken (bis macOS 14 geht auch: Rechtsklick auf die App › Öffnen).
+## Accessibility permission (once)
 
-## Bedienungshilfen-Freigabe (einmalig)
+So that the app can detect keys and read menus: *System Settings › Privacy & Security › Accessibility* → turn on the switch for **ShortcutOverlay** (if it is missing, drag the app from *Applications* into the list). The menu bar menu (⌘ icon) then says “✓ Accessibility access granted”.
 
-Damit die App Tasten erkennen und Menüs lesen kann: *Systemeinstellungen › Datenschutz & Sicherheit › Bedienungshilfen* → Schalter bei **ShortcutOverlay** einschalten (fehlt der Eintrag: App aus *Programme* in die Liste ziehen). Im Menüleisten-Menü (⌘-Symbol) steht dann „✓ Bedienungshilfen-Zugriff erteilt“.
+After an update or a new build the app has a new signature and macOS no longer recognises the old permission: remove the entry with “–” and add it again.
 
-Nach einem Update bzw. Neu-Bauen ist die App neu signiert, und macOS erkennt die alte Freigabe nicht mehr: Eintrag mit „–“ entfernen und neu hinzufügen.
+## Open at login
 
-## Autostart
+Tick or untick **Open at login** in the ⌘ menu. The app asks once on the very first start.
 
-Im ⌘-Menü **Beim Anmelden starten** an- oder abhaken. Beim allerersten Start fragt die App einmal danach.
+- **macOS 13 and later:** The app is registered as a login item and appears under *System Settings › General › Login Items*. If macOS requires approval there, the menu shows “approval needed …” and opens the settings.
+- **macOS 12:** The app creates (or removes) `~/Library/LaunchAgents/local.shortcutoverlay.plist`, which starts the app at login.
 
-- **macOS 13 und neuer:** Die App wird als Anmeldeobjekt eingetragen und erscheint unter *Systemeinstellungen › Allgemein › Anmeldeobjekte*. Verlangt macOS dort eine Freigabe, zeigt das Menü „Freigabe nötig …“ und öffnet die Einstellungen.
-- **macOS 12:** Die App legt `~/Library/LaunchAgents/local.shortcutoverlay.plist` an (bzw. entfernt sie wieder), die die App beim Anmelden startet.
+It is best to turn this on only once the app is in the *Applications* folder, because the location of the app is remembered.
 
-Den Autostart am besten erst einschalten, wenn die App im Ordner *Programme* liegt – er merkt sich den Ort der App.
+## Building it yourself
 
-## Selbst bauen
-
-Benötigt Xcode oder die Command Line Tools (`xcode-select --install`). Kein Xcode-Projekt nötig.
+Requires Xcode or the Command Line Tools (`xcode-select --install`). No Xcode project needed.
 
 ```bash
 cd macos
-./build.sh            # für die Architektur dieses Macs → build/<arch>/ShortcutOverlay.app
-./build.sh arm64      # Apple Silicon
-./build-intel.sh      # Intel (x86_64), auch auf Apple Silicon
-./make-dmg.sh         # beide Versionen + DMG/ZIP in macos/dist/
+./build.sh            # for the architecture of this Mac → build/<arch>/ShortcutOverlay.app
+./build.sh arm64      # Apple silicon
+./build-intel.sh      # Intel (x86_64), also on Apple silicon
+./make-dmg.sh         # both versions + DMG/ZIP in macos/dist/
 ```
 
-Hinweis Intel-Build: Die aktuellen Command Line Tools enthalten `libswiftCompatibility56` nur für arm64. `build.sh` baut x86_64 deshalb mit `-runtime-compatibility-version none`; für Intel-Macs wird daher macOS 12.3 oder neuer empfohlen.
+Note on the Intel build: the current Command Line Tools contain `libswiftCompatibility56` only for arm64. `build.sh` therefore builds x86_64 with `-runtime-compatibility-version none`; for Intel Macs macOS 12.3 or later is recommended.
 
-| Datei | Inhalt |
+| File | Contents |
 |---|---|
-| `macos/Sources/main.swift` | Startpunkt |
-| `macos/Sources/AppController.swift` | Tastenüberwachung, Verzögerung, Menüleisten-Menü, Cache |
-| `macos/Sources/MenuShortcutReader.swift` | Liest Menükürzel der aktiven App |
-| `macos/Sources/SystemShortcuts.swift` | Liste systemweiter Kürzel |
-| `macos/Sources/KeyboardLayoutChars.swift` | ⌥-Sonderzeichen des Tastaturlayouts |
-| `macos/Sources/Overlay.swift`, `Theme.swift` | Fenster, Positionen, Designs |
-| `macos/Sources/AboutWindow.swift` | Über-Fenster (Version, Lizenz, Links) |
-| `macos/Sources/Models.swift`, `KeySymbols.swift` | Datenmodelle, Tastensymbole |
+| `macos/Sources/main.swift` | Entry point |
+| `macos/Sources/AppController.swift` | Key monitoring, delay, menu bar menu, cache |
+| `macos/Sources/MenuShortcutReader.swift` | Reads menu shortcuts of the active app |
+| `macos/Sources/SystemShortcuts.swift` | List of system-wide shortcuts |
+| `macos/Sources/KeyboardLayoutChars.swift` | ⌥ special characters of the keyboard layout |
+| `macos/Sources/Overlay.swift`, `Theme.swift` | Window, positions, designs |
+| `macos/Sources/AboutWindow.swift` | About window (version, licence, links) |
+| `macos/Sources/Lang.swift` | Texts in four languages |
+| `macos/Sources/Models.swift`, `KeySymbols.swift` | Data models, key symbols |
 
-## Systemvoraussetzungen
+## System requirements
 
-- macOS 12 (Monterey) oder neuer
-- Apple Silicon oder Intel (Intel: macOS 12.3 oder neuer empfohlen)
+- macOS 12 (Monterey) or later
+- Apple silicon or Intel (Intel: macOS 12.3 or later recommended)
 
-## Datenschutz
+## Privacy
 
-Die Bedienungshilfen-Freigabe wird **nur lokal** genutzt: zum Lesen der Menüs der aktiven App und zum Erkennen der Modifier-Tasten. Die App sendet **keine Daten** und baut **keine Netzwerkverbindung** auf.
+The Accessibility permission is used **only locally**: to read the menus of the active app and to detect the modifier keys. The app sends **no data** and makes **no network connection**.
 
-## Grenzen
+## Limits
 
-- Kürzel, die eine App nicht in ihrer Menüleiste anbietet (z. B. reine Editor-Kürzel oder Kürzel in Spielen), kann die App nicht sehen.
-- Systemkürzel, die du in den Systemeinstellungen geändert hast, erscheinen mit ihrem Standardwert.
-- Manche Apps (Electron, Java) liefern über die Bedienungshilfen unvollständige Menüs.
+- The app cannot see shortcuts that an app does not offer in its menu bar (for example pure editor shortcuts or shortcuts in games).
+- System shortcuts that you changed in the system settings appear with their default value.
+- Some apps (Electron, Java) provide incomplete menus through the Accessibility interface.
 
 ## Windows
 
-Die Windows-Version (Windows 10/11, x64) liegt in [`windows/`](windows/): Tray-App, die beim Halten von **Strg**, **Alt** oder **Win** die Kürzel genau dieser Kombination zeigt (Umschalt zählt mit). Installation über `ShortcutOverlay-Setup-<Version>.exe` aus den Releases; Details, Bauanleitung und Grenzen in [`windows/README.md`](windows/README.md).
+The Windows version (Windows 10/11, x64) is in [`windows/`](windows/): a tray app that shows the shortcuts of exactly this combination while you hold **Ctrl**, **Alt** or **Win** (Shift counts too). Install it with `ShortcutOverlay-Setup-<version>.exe` from the releases; details, build instructions and limits are in [`windows/README.md`](windows/README.md).
 
-Der GitHub-Workflow [`.github/workflows/build.yml`](../.github/workflows/build.yml) baut den Windows-Installer und die Mac-Dateien automatisch und hängt sie an das Release, sobald ein Tag `v*` gepusht wird.
+The GitHub workflow [`.github/workflows/build.yml`](../.github/workflows/build.yml) builds the Windows installer and the Mac files automatically and attaches them to the release.
 
-## Haftungsausschluss
+## Disclaimer
 
-Diese Software wird **ohne Gewähr** bereitgestellt. Für die Richtigkeit und Vollständigkeit der angezeigten Tastenkürzel wird keine Garantie übernommen. Nutzung auf eigene Gefahr.
+This software is provided **without warranty**. No guarantee is given that the shortcuts shown are correct or complete. Use at your own risk.
 
-## Lizenz & Autor
+## License & author
 
-Open Source unter der [GPL-3.0](LICENSE). © 2026 **Lutarym**.
-Fehler und Wünsche bitte als [Issue](https://github.com/Lutarym/Shortcut-Overlay-by-Lutarym/issues) melden.
-
----
-
-## English
-
-**Shortcut Overlay** is a small macOS menu bar app by Lutarym. Hold **⌘**, **⌥**, **⌃** or **fn** and a window lists every keyboard shortcut for exactly that modifier combination (⇧ counts too): shortcuts from the frontmost app's menu bar, a list of system-wide shortcuts, and ⌥ special characters of your keyboard layout. Position and one of 6 designs can be chosen from the menu bar icon.
-
-- **Download:** see [Releases](https://github.com/Lutarym/Shortcut-Overlay-by-Lutarym/releases) – `ShortcutOverlay-AppleSilicon.dmg` for Apple silicon Macs, `ShortcutOverlay-Intel.dmg` for Intel Macs. The app is not notarized: on first launch use *System Settings › Privacy & Security › Open Anyway*.
-- **Launch at login:** toggle „Beim Anmelden starten“ in the menu bar menu (asked once on first launch).
-- **Permission:** enable ShortcutOverlay under *System Settings › Privacy & Security › Accessibility*.
-- **Build:** `cd macos && ./build.sh` (or `./make-dmg.sh` for both architectures).
-- **Requirements:** macOS 12 or later (Intel: 12.3+ recommended).
-- **Privacy:** Accessibility access is used locally only; no data is sent, no network connections.
-- **Disclaimer:** Provided "as is", without warranty. No guarantee is given that the displayed shortcuts are correct or complete.
-- **License:** GPL-3.0, © 2026 Lutarym.
+Open source under the [GPL-3.0](LICENSE). © 2026 **Lutarym**.
+Please report bugs and wishes as an [issue](https://github.com/Lutarym/Shortcut-Overlay-by-Lutarym/issues).

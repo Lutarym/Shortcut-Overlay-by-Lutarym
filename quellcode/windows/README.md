@@ -1,47 +1,51 @@
-# Shortcut Overlay für Windows
+# Shortcut Overlay for Windows
 
-Kleine Tray-App für Windows 10/11 (x64). Hältst du **Strg**, **Alt** oder **Win** kurz gedrückt, erscheint ein Fenster mit allen Tastenkürzeln **genau dieser** Kombination:
+**English** · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md)
 
-- **Strg** allein zeigt nur Strg-Kürzel (Strg+C Kopieren, Strg+V Einfügen …), keine Strg+Umschalt- oder Strg+Alt-Kürzel.
-- Drückst du zusätzlich **Alt**, wechselt die Anzeige sofort auf die Strg+Alt-Kürzel. Dasselbe gilt für Win+Strg, Alt+Umschalt usw.
-- **Umschalt** zählt als Teil der Kombination, löst das Fenster allein aber nicht aus.
-- Tippst du ein Kürzel normal (z. B. Strg+C), erscheint nichts: Das Fenster kommt erst nach einer kurzen Verzögerung (Standard 0,6 s) und verschwindet bei jeder anderen Taste oder einem Mausklick.
-- Wurde das Fenster angezeigt, öffnet das Loslassen von Win bzw. Alt nicht das Startmenü bzw. die Menüleiste.
+Small tray app for Windows 10/11 (x64). Hold **Ctrl**, **Alt** or **Win** briefly and a window appears with all shortcuts for **exactly this** combination:
 
-Windows-Pendant zur macOS-Version im selben Repository. Open Source von **Lutarym** unter der GPL-3.0.
+- **Ctrl** alone only shows Ctrl shortcuts (Ctrl+C Copy, Ctrl+V Paste …), no Ctrl+Shift or Ctrl+Alt shortcuts.
+- If you also press **Alt**, the display switches to the Ctrl+Alt shortcuts immediately. The same applies to Win+Ctrl, Alt+Shift and so on.
+- **Shift** counts as part of the combination but does not open the window on its own.
+- If you type a shortcut normally (e.g. Ctrl+C), nothing appears: the window only comes after a short delay (0.6 s by default) and disappears with any other key or a mouse click.
+- If the window was shown, releasing Win or Alt does not open the Start menu or the menu bar.
+
+Windows counterpart of the macOS version in the same repository. Open source by **Lutarym** under the GPL-3.0.
+
+The app is available in German, English, French and Japanese. The display language of Windows applies; all other languages get English.
 
 ## Installation
 
-`ShortcutOverlay-Setup-<Version>.exe` aus den Releases herunterladen und starten. Keine Administratorrechte nötig, .NET ist enthalten. Installiert nach `%LOCALAPPDATA%\Programs\ShortcutOverlay`, mit Startmenü-Eintrag und (abwählbar) Autostart. Deinstallation über *Einstellungen › Apps*.
+Download `ShortcutOverlay-Setup-<version>.exe` from the releases and start it. No administrator rights needed, .NET is included. It installs to `%LOCALAPPDATA%\Programs\ShortcutOverlay`, with a Start menu entry and (optional) start with Windows. Uninstall via *Settings › Apps*.
 
-Der Installer ist nicht signiert. Windows SmartScreen zeigt daher beim ersten Start „Der Computer wurde durch Windows geschützt“: auf **Weitere Informationen › Trotzdem ausführen** klicken.
+The installer is not signed. Windows SmartScreen therefore shows “Windows protected your PC” on first start: click **More info › Run anyway**.
 
-## Woher kommen die Kürzel?
+## Where do the shortcuts come from?
 
-1. **Menüs der aktiven App**: klassische Win32-Menüleisten werden direkt gelesen, gegliedert nach Menü (Datei, Bearbeiten …). Deaktivierte Einträge erscheinen blass.
-2. **Bedienelemente der aktiven App** per UI Automation (Tastenkürzel, die Apps an Schaltflächen und Menüeinträgen angeben, z. B. „Fett (Strg+Umschalt+F)“).
-3. **Eingebaute Listen** für Datei-Explorer, Browser (Chrome, Edge, Firefox, Brave, Opera, Vivaldi), Word, Excel, PowerPoint, Outlook, VS Code, Editor und Teams: `src/BuiltInLists.cs`.
-4. **Systemweite Windows-Kürzel** und allgemeine Text-Kürzel: ebenfalls `src/BuiltInLists.cs`, leicht erweiterbar (Format `Modifier|Taste|Beschreibung`).
-5. **Sonderzeichen bei Strg+Alt (AltGr)** aus dem aktuellen Tastaturlayout (deutsch z. B. Q = @, E = €, 7 = {).
+1. **Menus of the active app**: classic Win32 menu bars are read directly, grouped by menu (File, Edit …). Disabled entries appear faded.
+2. **Controls of the active app** through UI Automation (shortcuts that apps state on buttons and menu items, e.g. “Bold (Ctrl+B)”).
+3. **Built-in lists** for File Explorer, browsers (Chrome, Edge, Firefox, Brave, Opera, Vivaldi), Word, Excel, PowerPoint, Outlook, VS Code, Notepad and Teams: `src/BuiltInLists.cs`.
+4. **System-wide Windows shortcuts** and general text shortcuts: also in `src/BuiltInLists.cs`, easy to extend (format `modifier|key|description`, translations in `src/Lang.cs`).
+5. **Special characters with Ctrl+Alt (AltGr)** from the current keyboard layout (on a German layout, for example, Q = @, E = €, 7 = {).
 
-## Symbol im Infobereich
+## Icon in the notification area
 
-Rechtsklick auf das Symbol (unter Windows 11 ggf. hinter dem ^ versteckt):
+Right-click the icon (on Windows 11 possibly hidden behind the ^):
 
-- **Verzögerung**: Sofort, 0,3 s, 0,6 s, 1,0 s, 1,5 s
-- **Position**: Mitte, Oben, Unten, Links, Rechts, vier Ecken, am Mauszeiger, eigene Position (per Ziehen festlegen)
-- **Design**: Glas, Dunkel, Hell, Kompakt, Farbig, Terminal
-- **Auslösen mit**: Strg, Alt, Win einzeln an/aus
-- **Anzeigen**: App-Kürzel lesen, Windows-Kürzel, Text-Kürzel, Sonderzeichen
-- Mit Windows starten, Vorschau, Über, Beenden
+- **Delay**: immediately, 0.3 s, 0.6 s, 1.0 s, 1.5 s
+- **Position**: centre, top, bottom, left, right, four corners, at the mouse pointer, custom position (set by dragging)
+- **Design**: Glass, Dark, Light, Compact, Colourful, Terminal
+- **Trigger with**: Ctrl, Alt, Win each on/off
+- **Show**: read app shortcuts, Windows shortcuts, text shortcuts, special characters
+- Start with Windows, preview, about, quit
 
-Doppelklick auf das Symbol zeigt eine Vorschau. Einstellungen liegen in `%APPDATA%\ShortcutOverlay\settings.json`.
+Double-clicking the icon shows a preview. Settings are stored in `%APPDATA%\ShortcutOverlay\settings.json`.
 
-## Selbst bauen
+## Building it yourself
 
-Voraussetzungen: [.NET 8 SDK](https://dotnet.microsoft.com/download) und [NSIS](https://nsis.sourceforge.io/) (`makensis`).
+Requirements: [.NET 8 SDK](https://dotnet.microsoft.com/download) and [NSIS](https://nsis.sourceforge.io/) (`makensis`).
 
-Unter Windows:
+On Windows:
 
 ```powershell
 dotnet publish src/ShortcutOverlay.csproj -c Release -r win-x64 --self-contained true -o publish
@@ -49,30 +53,32 @@ cd installer
 makensis -DVERSION=1.0.0 -DSRCDIR=..\publish -DOUTFILE=..\dist\ShortcutOverlay-Setup-1.0.0.exe installer.nsi
 ```
 
-Unter Linux/macOS geht es mit `./build.sh` (Cross-Build; das .NET SDK muss das Paket `Microsoft.NET.Sdk.WindowsDesktop` enthalten, wie die offiziellen SDKs von Microsoft).
+On Linux/macOS use `./build.sh` (cross build; the .NET SDK must contain the package `Microsoft.NET.Sdk.WindowsDesktop`, as the official SDKs from Microsoft do).
 
-Per GitHub Actions: Der Workflow `.github/workflows/build.yml` baut den Installer bei jedem Push und hängt ihn bei einem Tag `v*` an ein Release.
+With GitHub Actions: the workflow `.github/workflows/build.yml` builds the installer on every push and attaches it to a release for a tag `v*`.
 
-## Dateien
+## Files
 
-| Datei | Inhalt |
+| File | Contents |
 |---|---|
-| `src/App.cs` | Start, Tastatur-/Maus-Hooks, Verzögerung, Steuerung |
-| `src/AppReader.cs` | Liest Menüs (Win32) und Bedienelemente (UI Automation) der aktiven App, AltGr-Zeichen |
-| `src/BuiltInLists.cs` | Windows-, Text- und App-Kürzel (erweiterbar) |
-| `src/Collector.cs` | Filtert auf die gehaltene Kombination, entfernt Doppelte |
-| `src/OverlayWindow.cs` | Overlay-Fenster, Layout, Positionen |
-| `src/Themes.cs` | Die sechs Designs |
-| `src/Tray.cs` | Symbol und Menü im Infobereich |
-| `src/AboutWindow.cs` | „Über“-Fenster mit Lizenz und Haftungsausschluss |
-| `installer/installer.nsi` | NSIS-Installer |
+| `src/App.cs` | Start, keyboard/mouse hooks, delay, control |
+| `src/AppReader.cs` | Reads menus (Win32) and controls (UI Automation) of the active app, AltGr characters |
+| `src/BuiltInLists.cs` | Windows, text and app shortcuts (extendable) |
+| `src/Lang.cs` | Texts in four languages |
+| `src/Collector.cs` | Filters by the held combination, removes duplicates |
+| `src/OverlayWindow.cs` | Overlay window, layout, positions |
+| `src/Themes.cs` | The six designs |
+| `src/Tray.cs` | Icon and menu in the notification area |
+| `src/AboutWindow.cs` | “About” window with licence and disclaimer |
+| `installer/installer.nsi` | NSIS installer |
 
-## Grenzen
+## Limits
 
-- Viele moderne Apps (Office-Menüband, Browser, Electron-Apps) haben keine auslesbare Menüleiste. Für bekannte Apps gibt es deshalb eingebaute Listen, für andere nur das, was die App per UI Automation preisgibt.
-- In Fenstern, die mit Administratorrechten laufen, erkennt die App die Tasten unter Umständen nicht (Windows-Sicherheitsgrenze).
-- Kürzel, die du in Windows oder einer App geändert hast, stehen in den Listen weiterhin mit Standardwert.
+- Many modern apps (Office ribbon, browsers, Electron apps) have no readable menu bar. For well-known apps there are therefore built-in lists, for others only what the app exposes through UI Automation.
+- In windows running with administrator rights, the app may not detect the keys (Windows security boundary).
+- Shortcuts that you changed in Windows or an app still appear with their default value in the lists.
+- Word, Excel and PowerPoint have different shortcuts depending on the language. The list follows the language of Windows and does not match if Office runs in another language.
 
-## Haftungsausschluss
+## Disclaimer
 
-Die Software wird ohne jede Gewähr bereitgestellt (siehe [LICENSE](LICENSE)). Für Richtigkeit und Vollständigkeit der angezeigten Kürzel wird keine Garantie übernommen.
+The software is provided without any warranty (see [LICENSE](LICENSE)). No guarantee is given that the shortcuts shown are correct or complete.

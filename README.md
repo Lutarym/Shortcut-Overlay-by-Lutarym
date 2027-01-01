@@ -1,11 +1,13 @@
 # Shortcut Overlay by Lutarym
 
-Kleine App für **macOS** und **Windows**. Hältst du eine Sondertaste wie ⌘ oder Strg kurz gedrückt, zeigt ein Fenster alle Tastenkürzel dieser Kombination, passend zur App im Vordergrund.
+**English** · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md)
 
-![Über-Fenster](quellcode/docs/ueber-fenster.png)
+Small app for **macOS** and **Windows**. Hold a special key such as ⌘ or Ctrl briefly and a window shows all shortcuts of this combination, matching the app in the foreground. The app is available in German, English, French and Japanese.
 
-- **Beschreibung, Bedienung und Bauanleitung:** [quellcode/README.md](quellcode/README.md)
-- **Installation auf dem Mac:** [installer/mac/INSTALLATION.txt](installer/mac/INSTALLATION.txt)
-- **Installationsdateien:** im neuesten [Release](https://github.com/Lutarym/Shortcut-Overlay-by-Lutarym/releases/latest)
+![About window](quellcode/docs/ueber-fenster.png)
 
-Open Source unter der [GPL-3.0](LICENSE). © 2026 Lutarym.
+- **Description, use and build instructions:** [quellcode/README.md](quellcode/README.md)
+- **Installation on the Mac:** [installer/mac/INSTALLATION.en.txt](installer/mac/INSTALLATION.en.txt)
+- **Installation files:** in the latest [release](https://github.com/Lutarym/Shortcut-Overlay-by-Lutarym/releases/latest)
+
+Open source under the [GPL-3.0](LICENSE). © 2026 Lutarym.
