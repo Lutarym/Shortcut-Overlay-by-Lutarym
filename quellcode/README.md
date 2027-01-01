@@ -95,7 +95,7 @@ Die Bedienungshilfen-Freigabe wird **nur lokal** genutzt: zum Lesen der Menüs d
 
 Die Windows-Version (Windows 10/11, x64) liegt in [`windows/`](windows/): Tray-App, die beim Halten von **Strg**, **Alt** oder **Win** die Kürzel genau dieser Kombination zeigt (Umschalt zählt mit). Installation über `ShortcutOverlay-Setup-<Version>.exe` aus den Releases; Details, Bauanleitung und Grenzen in [`windows/README.md`](windows/README.md).
 
-Der GitHub-Workflow [`.github/workflows/windows.yml`](.github/workflows/windows.yml) baut den Windows-Installer automatisch und hängt ihn an das Release, sobald ein Tag `v*` gepusht wird.
+Der GitHub-Workflow [`.github/workflows/windows.yml`](../.github/workflows/windows.yml) baut den Windows-Installer automatisch und hängt ihn an das Release, sobald ein Tag `v*` gepusht wird.
 
 ## Haftungsausschluss
 

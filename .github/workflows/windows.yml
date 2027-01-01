@@ -1,5 +1,5 @@
-# Baut den Windows-Installer. Liegt die Windows-Version im Repo unter windows/,
-# diese Datei nach .github/workflows/ im Repo-Stamm legen (Pfade unten passen dann).
+# Baut den Windows-Installer und haengt ihn bei einem Tag v* zusammen mit den
+# Mac-Dateien aus installer/mac an das Release.
 name: Windows
 
 on:
@@ -16,7 +16,7 @@ jobs:
     runs-on: windows-latest
     defaults:
       run:
-        working-directory: windows
+        working-directory: quellcode/windows
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -32,14 +32,16 @@ jobs:
       - name: NSIS installieren
         run: choco install nsis -y --no-progress
       - name: Installer bauen
-        working-directory: windows/installer
+        working-directory: quellcode/windows/installer
         run: '& "C:\Program Files (x86)\NSIS\makensis.exe" -DVERSION=${{ env.VERSION }} -DSRCDIR=..\publish -DOUTFILE=..\dist\ShortcutOverlay-Setup-${{ env.VERSION }}.exe installer.nsi'
       - uses: actions/upload-artifact@v4
         with:
           name: ShortcutOverlay-Windows
-          path: windows/dist/*.exe
+          path: quellcode/windows/dist/*.exe
       - name: Release anhängen
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: windows/dist/*.exe
+          files: |
+            quellcode/windows/dist/*.exe
+            installer/mac/*
