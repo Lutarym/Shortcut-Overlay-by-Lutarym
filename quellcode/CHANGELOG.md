@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3 – 2027-01-01
+- Neu: App und Installer auf Deutsch, Englisch, Französisch und Japanisch, unter Windows und macOS
+- Kürzellisten für Word, Excel und PowerPoint passend zur Sprache
+- Installationsanleitung und README in allen vier Sprachen
+
 ## Lizenz – 2027-01-01
 - Ab Release 1.2 steht die App unter der GPL-3.0 statt der MIT-Lizenz, auch im Über-Fenster
 
