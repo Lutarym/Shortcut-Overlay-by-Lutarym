@@ -1,0 +1,65 @@
+Shortcut Overlay by Lutarym – Installation (macOS 12 or later)
+==============================================================
+
+About this app
+--------------
+Developed by Lutarym. Open source under the GPL-3.0 (© 2026 Lutarym).
+Source code, licence and bug reports:
+  https://github.com/Lutarym/Shortcut-Overlay-by-Lutarym
+
+DISCLAIMER: This software is provided without warranty. No guarantee is given
+that the shortcuts shown are correct or complete. Use at your own risk.
+
+Privacy: The Accessibility permission is only used locally (reading the menus of
+the active app, detecting modifier keys). No data is sent, and the app makes no
+network connection.
+
+In the app: menu bar icon (⌘) > “About Shortcut Overlay …” shows the version,
+licence, links and these notes.
+
+Which file for which Mac?
+-------------------------
+Open the Apple menu > “About This Mac”:
+  • It says “Chip Apple M…” (M1, M2, M3 …)  → Apple Silicon:
+        ShortcutOverlay-AppleSilicon.dmg  (or ShortcutOverlay-AppleSilicon-app.zip)
+  • It says “Processor … Intel …”           → Intel:
+        ShortcutOverlay-Intel.dmg         (or ShortcutOverlay-Intel-app.zip)
+  Intel version: macOS 12.3 or later recommended.
+
+Installation
+------------
+1. Double-click the matching .dmg file (see above).
+2. In the window that opens, drag “ShortcutOverlay.app” onto the “Applications” folder.
+   (Or unpack the matching …-app.zip and put the app into the Applications folder.)
+3. Open Applications > ShortcutOverlay.
+
+First start
+-----------
+The app is not notarised by Apple. macOS therefore reports on first opening that
+the app cannot be checked. To open it anyway:
+  • Close the message with “Done” / “OK”.
+  • Open System Settings > Privacy & Security, scroll down, click “Open Anyway”
+    next to “ShortcutOverlay” and confirm.
+  • On older macOS versions (up to macOS 14) this also works: right-click the app > Open.
+
+Accessibility permission
+------------------------
+So that the app can read the shortcuts of the menu bar:
+  • Open System Settings > Privacy & Security > Accessibility
+  • Turn on the switch for “ShortcutOverlay”
+    (if it is missing: drag the app from the Applications folder into the list)
+  • Quit the app once and open it again.
+The menu (⌘ icon in the menu bar) then says “✓ Accessibility access granted”.
+
+Open at login
+-------------
+On first start the app asks whether it should open automatically at login.
+You can change this later in the menu (⌘ icon in the menu bar) > “Open at login”.
+From macOS 13 it then appears under System Settings > General > Login Items.
+Tip: only turn this on once the app is in the Applications folder.
+
+Use
+---
+Hold ⌘, ⌥, ⌃ or fn briefly: a window appears with all shortcuts for exactly this
+key combination. The menu bar menu lets you set the position, design (6 variants),
+delay and other options.

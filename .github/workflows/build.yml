@@ -93,7 +93,7 @@ jobs:
         with:
           files: |
             quellcode/macos/dist/*
-            installer/mac/INSTALLATION.txt
+            installer/mac/INSTALLATION*.txt
 
   release:
     needs: [version, windows, macos]
@@ -119,4 +119,4 @@ jobs:
           grep -q '[^[:space:]]' notizen.md || echo "Shortcut Overlay $V" > notizen.md
           find dateien -type f
           gh release create "v$V" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "v$V" \
-            --notes-file notizen.md dateien/* installer/mac/INSTALLATION.txt
+            --notes-file notizen.md dateien/* installer/mac/INSTALLATION*.txt

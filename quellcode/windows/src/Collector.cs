@@ -25,14 +25,14 @@ namespace ShortcutOverlay
             if (app != null)
             {
                 foreach (var mg in app.MenuGroups) Add(mg.Name, mg.Items);
-                Add(app.DisplayName.Length > 0 ? app.DisplayName : "Aktive App", app.Controls);
+                Add(app.DisplayName.Length > 0 ? app.DisplayName : Lang.T("Aktive App"), app.Controls);
                 var builtin = BuiltInLists.ForProcess(app.ProcessName);
                 if (builtin != null) Add(builtin.Value.name, builtin.Value.list);
             }
-            if (s.ShowTextEditing) Add("Allgemein & Text", BuiltInLists.TextList);
+            if (s.ShowTextEditing) Add(Lang.T("Allgemein & Text"), BuiltInLists.TextList);
             if (s.ShowSystem) Add("Windows", BuiltInLists.SystemList);
             if (s.ShowAltGr && app != null && (mods & ~Mods.Shift) == (Mods.Ctrl | Mods.Alt))
-                Add("Sonderzeichen (auch mit AltGr)", app.AltGr, dedup: false);
+                Add(Lang.T("Sonderzeichen (auch mit AltGr)"), app.AltGr, dedup: false);
 
             // Gleichnamige Gruppen zusammenlegen (z. B. App-Name aus UIA und eingebauter Liste)
             var merged = new List<ShortcutGroup>();

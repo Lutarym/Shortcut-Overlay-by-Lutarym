@@ -4,7 +4,9 @@ using System.Collections.Generic;
 namespace ShortcutOverlay
 {
     /// Feste Listen: systemweite Windows-Kürzel, Textbearbeitung und bekannte Apps.
-    /// Format je Zeile: Modifier|Taste|Beschreibung
+    /// Format je Zeile: Modifier|Taste|Beschreibung[|Sprachen]
+    /// Die Beschreibungen übersetzt Lang.cs. Word, Excel und PowerPoint haben je nach Sprache andere
+    /// Kürzel; solche Zeilen nennen am Ende die Sprachen, für die sie gelten (z. B. "|de" oder "|en,ja").
     public static class BuiltInLists
     {
         public const string System = @"
@@ -174,17 +176,22 @@ Alt|F|Browser-Menü
 "),
             ["winword"] = ("Word", @"
 Ctrl|E|Zentrieren
-Ctrl|L|Linksbündig
-Ctrl|R|Rechtsbündig
-Ctrl|B|Blocksatz
+Ctrl|L|Linksbündig|de,en,ja
+Ctrl|R|Rechtsbündig|de,en,ja
+Ctrl|B|Blocksatz|de
+Ctrl|J|Blocksatz|en,fr,ja
+Ctrl|B|Fett|en,ja
+Ctrl|G|Fett|fr
+Ctrl|I|Kursiv|en,fr,ja
+Ctrl|U|Unterstrichen|en,fr,ja
 Ctrl|K|Link einfügen
 Ctrl|Enter|Seitenumbruch
 Ctrl|1|Einfacher Zeilenabstand
 Ctrl|2|Doppelter Zeilenabstand
 Ctrl|5|1,5-facher Zeilenabstand
-Ctrl+Shift|F|Fett
-Ctrl+Shift|K|Kursiv
-Ctrl+Shift|U|Unterstrichen
+Ctrl+Shift|F|Fett|de
+Ctrl+Shift|K|Kursiv|de
+Ctrl+Shift|U|Unterstrichen|de
 Ctrl+Shift|C|Format übertragen (kopieren)
 Ctrl+Shift|V|Format übertragen (einfügen)
 Ctrl+Shift|L|Aufzählung
@@ -205,8 +212,8 @@ Ctrl|Home|Zu Zelle A1
 Ctrl|End|Zur letzten benutzten Zelle
 Ctrl|Bild ↑|Vorheriges Blatt
 Ctrl|Bild ↓|Nächstes Blatt
-Ctrl|D|Nach unten ausfüllen
-Ctrl|R|Nach rechts ausfüllen
+Ctrl|D|Nach unten ausfüllen|de,en,ja
+Ctrl|R|Nach rechts ausfüllen|de,en,ja
 Ctrl|T|Als Tabelle formatieren
 Ctrl|K|Link einfügen
 Ctrl|;|Aktuelles Datum
@@ -228,12 +235,12 @@ Alt|F11|VBA-Editor
             ["powerpnt"] = ("PowerPoint", @"
 Ctrl|M|Neue Folie
 Ctrl|D|Duplizieren
-Ctrl|G|Gruppieren
+Ctrl|G|Gruppieren|de,en,ja
 Ctrl|K|Link einfügen
 Ctrl|E|Zentrieren
-Ctrl|L|Linksbündig
-Ctrl|R|Rechtsbündig
-Ctrl+Shift|G|Gruppierung aufheben
+Ctrl|L|Linksbündig|de,en,ja
+Ctrl|R|Rechtsbündig|de,en,ja
+Ctrl+Shift|G|Gruppierung aufheben|de,en,ja
 Ctrl+Shift|C|Format kopieren
 Ctrl+Shift|V|Format einfügen
 Ctrl+Shift|>|Schrift vergrößern
@@ -361,7 +368,7 @@ Ctrl+Shift|X|Textfeld erweitern
             var id = processName;
             if (Aliases.TryGetValue(id, out var a)) id = a;
             if (!Apps.TryGetValue(id, out var entry)) return null;
-            return (entry.name, Parsed(id, entry.table));
+            return (Lang.T(entry.name), Parsed(id, entry.table));
         }
     }
 }

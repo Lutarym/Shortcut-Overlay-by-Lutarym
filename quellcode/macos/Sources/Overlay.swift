@@ -34,7 +34,7 @@ enum OverlayLayout {
         let capacity = maxRows * maxColumns
         if rows.count > capacity {
             let hidden = rows[(capacity - 1)...].filter { $0.isItem }.count
-            rows = Array(rows.prefix(capacity - 1)) + [.note("… und \(hidden) weitere")]
+            rows = Array(rows.prefix(capacity - 1)) + [.note(T("… und {0} weitere", "\(hidden)"))]
         }
 
         let columnCount = max(1, min(maxColumns, Int((Double(rows.count) / Double(maxRows)).rounded(.up))))
@@ -53,7 +53,7 @@ enum OverlayLayout {
                 } else {
                     columns.append(current)
                     current = []
-                    if row.isItem { current.append(.header(lastHeader + " (Forts.)")) }
+                    if row.isItem { current.append(.header(lastHeader + T(" (Forts.)"))) }
                 }
             }
             if case .header(let t) = row { lastHeader = t }
@@ -69,20 +69,20 @@ enum OverlayLayout {
 extension OverlayContent {
     static var sample: OverlayContent {
         func item(_ key: String, _ title: String) -> ShortcutItem {
-            ShortcutItem(key: key, title: title, modifiers: ModifierCombo(command: true))
+            ShortcutItem(key: T(key), title: T(title), modifiers: ModifierCombo(command: true))
         }
         return OverlayContent(
             combo: ModifierCombo(command: true),
-            appName: "Vorschau",
+            appName: T("Vorschau"),
             appIcon: NSApp.applicationIconImage,
             sections: [
-                ShortcutSection(title: "Ablage", items: [
+                ShortcutSection(title: T("Ablage"), items: [
                     item("N", "Neues Fenster"), item("O", "Öffnen …"),
                     item("S", "Sichern"), item("W", "Fenster schließen")]),
-                ShortcutSection(title: "Bearbeiten", items: [
+                ShortcutSection(title: T("Bearbeiten"), items: [
                     item("Z", "Widerrufen"), item("X", "Ausschneiden"),
                     item("C", "Kopieren"), item("V", "Einsetzen"), item("A", "Alles auswählen")]),
-                ShortcutSection(title: "System", items: [
+                ShortcutSection(title: T("System"), items: [
                     item("Leertaste", "Spotlight-Suche"), item("⇥", "Zwischen Apps wechseln")]),
             ],
             loading: false,
@@ -124,13 +124,13 @@ struct OverlayView: View {
                 placementBar(placement)
             }
             if content.accessibilityMissing {
-                Text("Bedienungshilfen-Zugriff fehlt: App-Kürzel können nicht gelesen werden. Siehe Menüleisten-Symbol.")
+                Text(T("Bedienungshilfen-Zugriff fehlt: App-Kürzel können nicht gelesen werden. Siehe Menüleisten-Symbol."))
                     .font(theme.font(theme.smallFontSize + 1))
                     .foregroundColor(.orange)
                     .frame(maxWidth: 520, alignment: .leading)
             }
             if columns.isEmpty {
-                Text(content.loading ? "Kürzel werden gelesen …" : "Keine Kürzel für diese Kombination gefunden.")
+                Text(T(content.loading ? "Kürzel werden gelesen …" : "Keine Kürzel für diese Kombination gefunden."))
                     .font(theme.font(theme.fontSize))
                     .foregroundColor(theme.secondary)
                     .frame(width: 280, alignment: .leading)
@@ -173,11 +173,11 @@ struct OverlayView: View {
 
     private func placementBar(_ placement: PlacementActions) -> some View {
         HStack(spacing: 12) {
-            Text("Ziehe dieses Fenster mit der Maus an die gewünschte Stelle.")
+            Text(T("Ziehe dieses Fenster mit der Maus an die gewünschte Stelle."))
                 .font(theme.font(theme.fontSize, .medium))
                 .foregroundColor(theme.primary)
             Spacer(minLength: 0)
-            Button("Fertig") { placement.done() }
+            Button(T("Fertig")) { placement.done() }
                 .keyboardShortcut(.defaultAction)
         }
         .padding(8)

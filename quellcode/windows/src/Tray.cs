@@ -28,7 +28,7 @@ namespace ShortcutOverlay
 
         public void Balloon(string title, string text)
         {
-            try { icon.ShowBalloonTip(6000, title, text, WF.ToolTipIcon.Info); } catch { }
+            try { icon.ShowBalloonTip(6000, Lang.T(title), Lang.T(text), WF.ToolTipIcon.Info); } catch { }
         }
 
         public void Refresh()
@@ -39,13 +39,13 @@ namespace ShortcutOverlay
             m.Items.Add(new WF.ToolStripSeparator());
 
             // Verzögerung
-            var delay = new WF.ToolStripMenuItem("Verzögerung");
-            foreach (var (v, label) in new[] { (0.0, "Sofort"), (0.3, "0,3 s"), (0.6, "0,6 s"), (1.0, "1,0 s"), (1.5, "1,5 s") })
-                delay.DropDownItems.Add(Check(label, Math.Abs(S.Delay - v) < 0.01, () => { S.Delay = v; ctl.SettingsChanged(false); }));
+            var delay = new WF.ToolStripMenuItem(Lang.T("Verzögerung"));
+            foreach (var v in new[] { 0.0, 0.3, 0.6, 1.0, 1.5 })
+                delay.DropDownItems.Add(Check(v == 0 ? "Sofort" : v.ToString("0.0", System.Globalization.CultureInfo.CurrentUICulture) + " s", Math.Abs(S.Delay - v) < 0.01, () => { S.Delay = v; ctl.SettingsChanged(false); }));
             m.Items.Add(delay);
 
             // Position
-            var pos = new WF.ToolStripMenuItem("Position");
+            var pos = new WF.ToolStripMenuItem(Lang.T("Position"));
             foreach (var (p, label) in new[]
             {
                 (Placement.Center, "Mitte"), (Placement.Top, "Oben"), (Placement.Bottom, "Unten"), (Placement.Left, "Links"), (Placement.Right, "Rechts"),
@@ -62,20 +62,20 @@ namespace ShortcutOverlay
             m.Items.Add(pos);
 
             // Design
-            var design = new WF.ToolStripMenuItem("Design");
+            var design = new WF.ToolStripMenuItem(Lang.T("Design"));
             foreach (var (d, label) in Theme.All)
                 design.DropDownItems.Add(Check(label, S.Design == d, () => { S.Design = d; ctl.SettingsChanged(true); }));
             m.Items.Add(design);
 
             // Auslöser
-            var trig = new WF.ToolStripMenuItem("Auslösen mit");
+            var trig = new WF.ToolStripMenuItem(Lang.T("Auslösen mit"));
             trig.DropDownItems.Add(Check("Strg", S.TriggerCtrl, () => { S.TriggerCtrl = !S.TriggerCtrl; ctl.SettingsChanged(false); }));
             trig.DropDownItems.Add(Check("Alt", S.TriggerAlt, () => { S.TriggerAlt = !S.TriggerAlt; ctl.SettingsChanged(false); }));
             trig.DropDownItems.Add(Check("Win", S.TriggerWin, () => { S.TriggerWin = !S.TriggerWin; ctl.SettingsChanged(false); }));
             m.Items.Add(trig);
 
             // Inhalte
-            var content = new WF.ToolStripMenuItem("Anzeigen");
+            var content = new WF.ToolStripMenuItem(Lang.T("Anzeigen"));
             content.DropDownItems.Add(Check("Kürzel der aktiven App lesen", S.ReadAppControls, () => { S.ReadAppControls = !S.ReadAppControls; ctl.SettingsChanged(false); }));
             content.DropDownItems.Add(Check("Systemweite Windows-Kürzel", S.ShowSystem, () => { S.ShowSystem = !S.ShowSystem; ctl.SettingsChanged(false); }));
             content.DropDownItems.Add(Check("Allgemeine Text-Kürzel", S.ShowTextEditing, () => { S.ShowTextEditing = !S.ShowTextEditing; ctl.SettingsChanged(false); }));
@@ -98,14 +98,14 @@ namespace ShortcutOverlay
 
         WF.ToolStripMenuItem Item(string text, Action a)
         {
-            var i = new WF.ToolStripMenuItem(text);
+            var i = new WF.ToolStripMenuItem(Lang.T(text));
             i.Click += (s, e) => a();
             return i;
         }
 
         WF.ToolStripMenuItem Check(string text, bool on, Action a)
         {
-            var i = new WF.ToolStripMenuItem(text) { Checked = on };
+            var i = new WF.ToolStripMenuItem(Lang.T(text)) { Checked = on };
             i.Click += (s, e) => { a(); System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(Refresh)); };
             return i;
         }

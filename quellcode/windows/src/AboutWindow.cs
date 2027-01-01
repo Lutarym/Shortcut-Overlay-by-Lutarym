@@ -37,7 +37,7 @@ You should have received a copy of the GNU General Public License along with thi
 
         public AboutWindow()
         {
-            Title = "Über Shortcut Overlay";
+            Title = Lang.T("Über Shortcut Overlay");
             Width = 520; SizeToContent = SizeToContent.Height;
             ResizeMode = ResizeMode.NoResize;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
@@ -57,14 +57,14 @@ You should have received a copy of the GNU General Public License along with thi
             if (Icon != null) head.Children.Add(new Image { Source = Icon, Width = 48, Height = 48, Margin = new Thickness(0, 0, 14, 0) });
             var ht = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             ht.Children.Add(new TextBlock { Text = "Shortcut Overlay", FontSize = 22, FontWeight = FontWeights.SemiBold });
-            ht.Children.Add(new TextBlock { Text = $"Version {Version} für Windows 10/11 · von {Author}", Foreground = Brushes.DimGray });
+            ht.Children.Add(new TextBlock { Text = Lang.T("Version {0} für Windows 10/11 · von {1}", Version, Author), Foreground = Brushes.DimGray });
             head.Children.Add(ht);
             sp.Children.Add(head);
 
             sp.Children.Add(Para("Hältst du Strg, Alt oder Win kurz gedrückt, zeigt Shortcut Overlay die Tastenkürzel genau dieser Kombination: aus den Menüs der aktiven App (soweit Windows sie preisgibt), aus eingebauten Listen für bekannte Programme und systemweite Windows-Kürzel. Umschalt zählt als Teil der Kombination."));
 
             sp.Children.Add(Heading("Herkunft & Open Source"));
-            var p = Para($"Shortcut Overlay ist ein Open-Source-Projekt von {Author}, veröffentlicht unter der GPL-3.0. Es gibt auch eine Version für macOS. Quellcode, Fehlermeldungen und neue Versionen: ");
+            var p = Para(Lang.T("Shortcut Overlay ist ein Open-Source-Projekt von {0}, veröffentlicht unter der GPL-3.0. Es gibt auch eine Version für macOS. Quellcode, Fehlermeldungen und neue Versionen: ", Author));
             var link = new Hyperlink(new Run(RepoUrl)) { NavigateUri = new Uri(RepoWeb) };
             link.RequestNavigate += (s, e) => Open(RepoWeb);
             p.Inlines.Add(link);
@@ -74,7 +74,7 @@ You should have received a copy of the GNU General Public License along with thi
             sp.Children.Add(Para("Die Software wird ohne jede Gewähr bereitgestellt. Für die Richtigkeit und Vollständigkeit der angezeigten Tastenkürzel wird keine Garantie übernommen: Kürzel können je nach Windows-Version, Sprache, Tastaturlayout und App-Version abweichen oder vom Nutzer geändert worden sein. Die Nutzung erfolgt auf eigene Verantwortung."));
 
             sp.Children.Add(Heading("Datenschutz"));
-            sp.Children.Add(Para("Die App liest Tastendrücke nur, um zu erkennen, wann Strg, Alt oder Win gehalten werden. Es wird nichts gespeichert, aufgezeichnet oder ins Internet gesendet. Einstellungen liegen in %APPDATA%\\ShortcutOverlay\\settings.json."));
+            sp.Children.Add(Para(Lang.T("Die App liest Tastendrücke nur, um zu erkennen, wann Strg, Alt oder Win gehalten werden. Es wird nichts gespeichert, aufgezeichnet oder ins Internet gesendet. Einstellungen liegen in {0}.", "%APPDATA%\\ShortcutOverlay\\settings.json")));
 
             sp.Children.Add(Heading("Lizenz"));
             sp.Children.Add(new TextBox
@@ -85,9 +85,9 @@ You should have received a copy of the GNU General Public License along with thi
             });
 
             var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 16, 0, 0) };
-            var gh = new Button { Content = "GitHub öffnen", Padding = new Thickness(14, 4, 14, 4), Margin = new Thickness(0, 0, 8, 0) };
+            var gh = new Button { Content = Lang.T("GitHub öffnen"), Padding = new Thickness(14, 4, 14, 4), Margin = new Thickness(0, 0, 8, 0) };
             gh.Click += (s, e) => Open(RepoWeb);
-            var ok = new Button { Content = "Schließen", Padding = new Thickness(14, 4, 14, 4), IsDefault = true, IsCancel = true };
+            var ok = new Button { Content = Lang.T("Schließen"), Padding = new Thickness(14, 4, 14, 4), IsDefault = true, IsCancel = true };
             ok.Click += (s, e) => Close();
             buttons.Children.Add(gh); buttons.Children.Add(ok);
             sp.Children.Add(buttons);
@@ -95,8 +95,8 @@ You should have received a copy of the GNU General Public License along with thi
             Content = sp;
         }
 
-        static TextBlock Heading(string t) => new TextBlock { Text = t, FontWeight = FontWeights.SemiBold, FontSize = 14, Margin = new Thickness(0, 12, 0, 4) };
-        static TextBlock Para(string t) => new TextBlock(new Run(t)) { TextWrapping = TextWrapping.Wrap, LineHeight = 19 };
+        static TextBlock Heading(string t) => new TextBlock { Text = Lang.T(t), FontWeight = FontWeights.SemiBold, FontSize = 14, Margin = new Thickness(0, 12, 0, 4) };
+        static TextBlock Para(string t) => new TextBlock(new Run(Lang.T(t))) { TextWrapping = TextWrapping.Wrap, LineHeight = 19 };
 
         public static void Open(string url)
         {

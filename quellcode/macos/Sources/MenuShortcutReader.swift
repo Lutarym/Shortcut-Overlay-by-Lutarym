@@ -33,7 +33,7 @@ final class MenuShortcutReader {
 
         for (index, barItem) in children(of: menuBar).enumerated() {
             var title = stringAttribute(barItem, kAXTitleAttribute) ?? ""
-            if index == 0 { title = "Apple-Menü" }
+            if index == 0 { title = T("Apple-Menü") }
             var items: [ShortcutItem] = []
             collect(barItem, path: [], depth: 0, into: &items, count: &count)
             // Doppelte Kürzel (z. B. alternative Menüeinträge) nur einmal zeigen

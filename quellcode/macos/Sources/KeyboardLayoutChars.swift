@@ -23,11 +23,11 @@ enum KeyboardLayoutChars {
                       isPrintable(base.text), isPrintable(out.text),
                       out.text != base.text else { continue }
                 let key = base.text.uppercased().count == base.text.count ? base.text.uppercased() : base.text
-                let title = out.isDeadKey ? "\(out.text)  (Akzent-Taste)" : out.text
+                let title = out.isDeadKey ? T("{0}  (Akzent-Taste)", out.text) : out.text
                 items.append(ShortcutItem(key: key, title: title, modifiers: combo))
             }
         }
-        return items.isEmpty ? nil : ShortcutSection(title: "Sonderzeichen (Tastaturlayout)", items: items)
+        return items.isEmpty ? nil : ShortcutSection(title: T("Sonderzeichen (Tastaturlayout)"), items: items)
     }
 
     private static func translate(_ layout: UnsafePointer<UCKeyboardLayout>, _ keyCode: Int,

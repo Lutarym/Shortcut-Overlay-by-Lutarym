@@ -29,18 +29,18 @@ namespace ShortcutOverlay
         {
             var parts = new List<string>();
             if (m.HasFlag(Mods.Win)) parts.Add("Win");
-            if (m.HasFlag(Mods.Ctrl)) parts.Add("Strg");
+            if (m.HasFlag(Mods.Ctrl)) parts.Add(Lang.T("Strg"));
             if (m.HasFlag(Mods.Alt)) parts.Add("Alt");
-            if (m.HasFlag(Mods.Shift)) parts.Add("Umschalt");
+            if (m.HasFlag(Mods.Shift)) parts.Add(Lang.T("Umschalt"));
             return string.Join(" + ", parts);
         }
 
         public static IEnumerable<string> ModChips(Mods m)
         {
             if (m.HasFlag(Mods.Win)) yield return "⊞ Win";
-            if (m.HasFlag(Mods.Ctrl)) yield return "Strg";
+            if (m.HasFlag(Mods.Ctrl)) yield return Lang.T("Strg");
             if (m.HasFlag(Mods.Alt)) yield return "Alt";
-            if (m.HasFlag(Mods.Shift)) yield return "⇧ Umschalt";
+            if (m.HasFlag(Mods.Shift)) yield return Lang.T("⇧ Umschalt");
         }
 
         static readonly Dictionary<string, string> KeyNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -61,6 +61,12 @@ namespace ShortcutOverlay
             ["backspace"] = "⌫", ["back"] = "⌫", ["rücktaste"] = "⌫", ["rück"] = "⌫",
             ["prtsc"] = "Druck", ["printscreen"] = "Druck", ["print screen"] = "Druck", ["druck"] = "Druck",
             ["pause"] = "Pause", ["break"] = "Pause",
+            // Französisch
+            ["suppr"] = "Entf", ["inser"] = "Einfg", ["origine"] = "Pos1", ["début"] = "Pos1", ["fin"] = "Ende",
+            ["pg. préc"] = "Bild ↑", ["pg.préc"] = "Bild ↑", ["page précédente"] = "Bild ↑",
+            ["pg. suiv"] = "Bild ↓", ["pg.suiv"] = "Bild ↓", ["page suivante"] = "Bild ↓",
+            ["gauche"] = "←", ["droite"] = "→", ["haut"] = "↑", ["bas"] = "↓",
+            ["entrée"] = "↵ Eingabe", ["espace"] = "Leertaste", ["échap"] = "Esc", ["retour arrière"] = "⌫", ["impr. écran"] = "Druck",
             ["plus"] = "+", ["add"] = "+", ["num +"] = "+", ["minus"] = "-", ["subtract"] = "-", ["num -"] = "-",
             ["comma"] = ",", ["komma"] = ",", ["period"] = ".", ["punkt"] = ".",
         };
@@ -69,10 +75,10 @@ namespace ShortcutOverlay
         {
             k = k.Trim();
             if (k.Length == 0) return k;
-            if (KeyNames.TryGetValue(k, out var n)) return n;
+            if (KeyNames.TryGetValue(k, out var n)) return Lang.T(n);
             if (k.Length == 1) return k.ToUpperInvariant();
             if (k.Length <= 3 && (k[0] == 'F' || k[0] == 'f') && int.TryParse(k.Substring(1), out _)) return "F" + k.Substring(1);
-            return char.ToUpper(k[0]) + k.Substring(1);
+            return Lang.T(char.ToUpper(k[0]) + k.Substring(1));
         }
 
         static Mods? ModToken(string t)
@@ -81,7 +87,7 @@ namespace ShortcutOverlay
             {
                 case "strg": case "ctrl": case "control": case "steuerung": return Mods.Ctrl;
                 case "alt": case "altgr": return Mods.Alt;
-                case "umschalt": case "umsch": case "shift": case "hochstelltaste": case "⇧": return Mods.Shift;
+                case "umschalt": case "umsch": case "shift": case "maj": case "majuscule": case "hochstelltaste": case "⇧": return Mods.Shift;
                 case "win": case "windows": case "windows-logo-taste": case "⊞": case "cmd": return Mods.Win;
                 default: return null;
             }
@@ -129,12 +135,13 @@ namespace ShortcutOverlay
                 if (line.Length == 0 || line.StartsWith("#")) continue;
                 var p = line.Split('|');
                 if (p.Length < 3) continue;
+                if (p.Length > 3 && !p[3].Contains(Lang.Code)) continue; // gilt nur in anderen Sprachen
                 Mods m = Mods.None;
                 foreach (var t in p[0].Split('+'))
                 {
                     var mm = ModToken(t); if (mm != null) m |= mm.Value;
                 }
-                list.Add(new Shortcut(m, NormalizeKey(p[1]), p[2].Trim()));
+                list.Add(new Shortcut(m, NormalizeKey(p[1]), Lang.T(p[2].Trim())));
             }
             return list;
         }

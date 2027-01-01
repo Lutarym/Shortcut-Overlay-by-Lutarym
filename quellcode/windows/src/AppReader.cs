@@ -106,7 +106,7 @@ namespace ShortcutOverlay
                 }
             }
             catch { }
-            if (string.Equals(s.ProcessName, "explorer", StringComparison.OrdinalIgnoreCase)) name = "Datei-Explorer";
+            if (string.Equals(s.ProcessName, "explorer", StringComparison.OrdinalIgnoreCase)) name = Lang.T("Datei-Explorer");
             var builtin = BuiltInLists.ForProcess(s.ProcessName);
             if (builtin != null && (string.IsNullOrWhiteSpace(name) || name.Length > 40)) name = builtin.Value.name;
             if (string.IsNullOrWhiteSpace(name)) name = Native.TitleOf(hwnd);
@@ -133,7 +133,7 @@ namespace ShortcutOverlay
                 var title = MenuText(menu, i);
                 var sub = Native.GetSubMenu(menu, i);
                 if (sub == IntPtr.Zero) continue;
-                var g = new ShortcutGroup(string.IsNullOrEmpty(title) ? "Menü" : title);
+                var g = new ShortcutGroup(string.IsNullOrEmpty(title) ? Lang.T("Menü") : title);
                 Walk(sub, g, 0);
                 if (g.Items.Count > 0) snap.MenuGroups.Add(g);
             }
@@ -166,7 +166,7 @@ namespace ShortcutOverlay
             }
         }
 
-        static readonly Regex InName = new Regex(@"\s*[\(\[]\s*((?:Strg|Ctrl|Alt|Umschalt|Shift|Win)\s*\+[^\)\]]{1,30})[\)\]]", RegexOptions.IgnoreCase);
+        static readonly Regex InName = new Regex(@"\s*[\(\[]\s*((?:Strg|Ctrl|Alt|Umschalt|Shift|Maj|Win)\s*\+[^\)\]]{1,30})[\)\]]", RegexOptions.IgnoreCase);
 
         static List<Shortcut> ReadUia(IntPtr hwnd)
         {
@@ -237,7 +237,7 @@ namespace ShortcutOverlay
                     if (string.IsNullOrEmpty(ch) || string.IsNullOrEmpty(baseChar)) continue;
                     if (ch == Translate(vk, hkl, false, shift)) continue; // nichts Besonderes
                     var mods = Mods.Ctrl | Mods.Alt | (shift ? Mods.Shift : 0);
-                    list.Add(new Shortcut(mods, baseChar.ToUpperInvariant(), ch + "   " + CharName(ch)));
+                    list.Add(new Shortcut(mods, baseChar.ToUpperInvariant(), ch + "   " + Lang.T(CharName(ch))));
                 }
             }
             return list;

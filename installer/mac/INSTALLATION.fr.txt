@@ -1,0 +1,66 @@
+Shortcut Overlay by Lutarym – Installation (macOS 12 ou version ultérieure)
+===========================================================================
+
+À propos de cette app
+---------------------
+Développée par Lutarym. Open source sous GPL-3.0 (© 2026 Lutarym).
+Code source, licence et signalement d’erreurs :
+  https://github.com/Lutarym/Shortcut-Overlay-by-Lutarym
+
+AVERTISSEMENT : ce logiciel est fourni sans garantie. L’exactitude et
+l’exhaustivité des raccourcis affichés ne sont pas garanties. Utilisation à vos
+propres risques.
+
+Confidentialité : l’autorisation Accessibilité sert uniquement en local (lire les
+menus de l’app active, détecter les touches de modification). Aucune donnée n’est
+envoyée, l’app n’établit aucune connexion réseau.
+
+Dans l’app : icône de la barre des menus (⌘) > « À propos de Shortcut Overlay … »
+affiche la version, la licence, les liens et ces informations.
+
+Quel fichier pour quel Mac ?
+----------------------------
+Ouvrez le menu Pomme > « À propos de ce Mac » :
+  • S’il indique « Puce Apple M… » (M1, M2, M3 …)  → Apple Silicon :
+        ShortcutOverlay-AppleSilicon.dmg  (ou ShortcutOverlay-AppleSilicon-app.zip)
+  • S’il indique « Processeur … Intel … »          → Intel :
+        ShortcutOverlay-Intel.dmg         (ou ShortcutOverlay-Intel-app.zip)
+  Version Intel : macOS 12.3 ou ultérieur recommandé.
+
+Installation
+------------
+1. Double-cliquez sur le fichier .dmg qui convient (voir ci-dessus).
+2. Dans la fenêtre qui s’ouvre, glissez « ShortcutOverlay.app » sur le dossier « Applications ».
+   (Ou décompressez le fichier …-app.zip qui convient et placez l’app dans Applications.)
+3. Ouvrez Applications > ShortcutOverlay.
+
+Premier lancement
+-----------------
+L’app n’est pas notariée par Apple. À la première ouverture, macOS signale donc
+qu’elle ne peut pas être vérifiée. Pour l’ouvrir quand même :
+  • Fermez le message avec « Terminé » / « OK ».
+  • Ouvrez Réglages Système > Confidentialité et sécurité, faites défiler vers le
+    bas, cliquez sur « Ouvrir quand même » à côté de « ShortcutOverlay », puis confirmez.
+  • Sur les versions plus anciennes (jusqu’à macOS 14) : clic droit sur l’app > Ouvrir.
+
+Autorisation Accessibilité
+--------------------------
+Pour que l’app puisse lire les raccourcis de la barre des menus :
+  • Ouvrez Réglages Système > Confidentialité et sécurité > Accessibilité
+  • Activez l’interrupteur de « ShortcutOverlay »
+    (s’il n’y figure pas : glissez l’app du dossier Applications dans la liste)
+  • Quittez l’app puis rouvrez-la.
+Le menu (icône ⌘ de la barre des menus) indique alors « ✓ Accès Accessibilité accordé ».
+
+Ouverture à la connexion
+------------------------
+Au premier lancement, l’app demande si elle doit s’ouvrir à la connexion.
+Modifiable ensuite dans le menu (icône ⌘ de la barre des menus) > « Ouvrir à la connexion ».
+À partir de macOS 13, elle figure sous Réglages Système > Général > Ouverture.
+Conseil : n’activez cette option que lorsque l’app se trouve dans Applications.
+
+Utilisation
+-----------
+Maintenez brièvement ⌘, ⌥, ⌃ ou fn : une fenêtre affiche tous les raccourcis de
+cette combinaison précise. Le menu de la barre des menus permet de régler la
+position, le design (6 variantes), le délai et d’autres options.

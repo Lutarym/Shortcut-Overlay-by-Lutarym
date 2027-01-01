@@ -21,15 +21,11 @@ enum AppInfo {
         #elseif arch(x86_64)
         return "Intel (x86_64)"
         #else
-        return "unbekannt"
+        return T("unbekannt")
         #endif
     }
 
-    static let disclaimer = """
-    Diese Software wird ohne Gewähr bereitgestellt. Für die Richtigkeit und \
-    Vollständigkeit der angezeigten Tastenkürzel wird keine Garantie übernommen. \
-    Nutzung auf eigene Gefahr.
-    """
+    static let disclaimer = T("Diese Software wird ohne Gewähr bereitgestellt. Für die Richtigkeit und Vollständigkeit der angezeigten Tastenkürzel wird keine Garantie übernommen. Nutzung auf eigene Gefahr.")
 
     static let license = """
     Shortcut Overlay
@@ -60,24 +56,24 @@ struct AboutView: View {
                     .background(RoundedRectangle(cornerRadius: 12).fill(Color.accentColor.opacity(0.18)))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(AppInfo.name).font(.title2.bold())
-                    Text("Version \(AppInfo.version) (Build \(AppInfo.build)) · \(AppInfo.architecture)")
+                    Text(T("Version {0} (Build {1}) · {2}", AppInfo.version, AppInfo.build, AppInfo.architecture))
                         .font(.callout).foregroundColor(.secondary)
-                    Text("Entwickelt von \(AppInfo.author)").font(.callout)
+                    Text(T("Entwickelt von {0}", AppInfo.author)).font(.callout)
                 }
             }
 
-            Text("Zeigt beim Halten von ⌘, ⌥, ⌃ oder fn alle Tastenkürzel der aktiven App und des Systems für genau diese Tastenkombination an.")
+            Text(T("Zeigt beim Halten von ⌘, ⌥, ⌃ oder fn alle Tastenkürzel der aktiven App und des Systems für genau diese Tastenkombination an."))
                 .fixedSize(horizontal: false, vertical: true)
 
             section("Open Source") {
-                Text("Open Source unter der GPL-3.0. Der Quellcode ist frei einsehbar.")
+                Text(T("Open Source unter der GPL-3.0. Der Quellcode ist frei einsehbar."))
                     .fixedSize(horizontal: false, vertical: true)
-                Button("Lizenz anzeigen …", action: onShowLicense)
+                Button(T("Lizenz anzeigen …"), action: onShowLicense)
             }
 
             section("Quellcode · Fehler melden") {
                 link(AppInfo.repoDisplay, AppInfo.repoURL)
-                link("Fehler melden (GitHub Issues)", AppInfo.issuesURL)
+                link(T("Fehler melden (GitHub Issues)"), AppInfo.issuesURL)
             }
 
             section("Haftungsausschluss") {
@@ -85,17 +81,17 @@ struct AboutView: View {
             }
 
             section("Datenschutz & Berechtigungen") {
-                Text("Die Bedienungshilfen-Freigabe wird nur lokal genutzt: zum Lesen der Menüs der aktiven App und zum Erkennen der Modifier-Tasten. Es werden keine Daten gesendet, die App baut keine Netzwerkverbindung auf.")
+                Text(T("Die Bedienungshilfen-Freigabe wird nur lokal genutzt: zum Lesen der Menüs der aktiven App und zum Erkennen der Modifier-Tasten. Es werden keine Daten gesendet, die App baut keine Netzwerkverbindung auf."))
                     .fixedSize(horizontal: false, vertical: true)
             }
 
             section("Autostart") {
-                Text("Im ⌘-Menü unter „Beim Anmelden starten“ ein- oder ausschalten (macOS 13+: Systemeinstellungen › Allgemein › Anmeldeobjekte).")
+                Text(T("Im ⌘-Menü unter „Beim Anmelden starten“ ein- oder ausschalten (macOS 13+: Systemeinstellungen › Allgemein › Anmeldeobjekte)."))
                     .fixedSize(horizontal: false, vertical: true)
             }
 
             section("Systemvoraussetzungen") {
-                Text("macOS 12 oder neuer (Intel-Version: macOS 12.3 oder neuer empfohlen).")
+                Text(T("macOS 12 oder neuer (Intel-Version: macOS 12.3 oder neuer empfohlen)."))
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -108,7 +104,7 @@ struct AboutView: View {
     @ViewBuilder
     private func section<Content: View>(_ title: String, @ViewBuilder _ content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text(title).font(.headline)
+            Text(T(title)).font(.headline)
             content()
         }
     }
@@ -145,7 +141,7 @@ final class AboutWindowController {
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 620, height: 400),
                              styleMask: [.titled, .closable],
                              backing: .buffered, defer: false)
-            w.title = "Lizenz – Shortcut Overlay (GPL-3.0)"
+            w.title = T("Lizenz – Shortcut Overlay (GPL-3.0)")
             w.contentView = NSHostingView(rootView: LicenseView())
             w.isReleasedWhenClosed = false
             w.center()
@@ -161,7 +157,7 @@ final class AboutWindowController {
             let w = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 460, height: 600),
                              styleMask: [.titled, .closable],
                              backing: .buffered, defer: false)
-            w.title = "Über Shortcut Overlay"
+            w.title = T("Über Shortcut Overlay")
             w.contentView = hosting
             w.isReleasedWhenClosed = false
             w.setContentSize(hosting.fittingSize)

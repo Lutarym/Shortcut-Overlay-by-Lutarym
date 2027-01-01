@@ -95,10 +95,10 @@ namespace ShortcutOverlay
             settings = s; dragMode = true;
             var sample = new List<ShortcutGroup>
             {
-                new ShortcutGroup("Beispiel") { Items = BuiltInLists.TextList.Where(x => x.Mods == Mods.Ctrl).Take(8).ToList() }
+                new ShortcutGroup(Lang.T("Beispiel")) { Items = BuiltInLists.TextList.Where(x => x.Mods == Mods.Ctrl).Take(8).ToList() }
             };
-            Content = Build(Mods.Ctrl, sample, "Eigene Position", Theme.For(s.Design),
-                "Fenster an die gewünschte Stelle ziehen.\nDoppelklick, Eingabe oder Esc speichert die Position.");
+            Content = Build(Mods.Ctrl, sample, Lang.T("Eigene Position"), Theme.For(s.Design),
+                Lang.T("Fenster an die gewünschte Stelle ziehen.\nDoppelklick, Eingabe oder Esc speichert die Position."));
             Opacity = 1;
             BeginAnimation(OpacityProperty, null);
             if (!IsVisible) { Show(); UpdateLayout(); placement = s.Placement == Placement.Custom ? Placement.Custom : Placement.Center; refWindow = IntPtr.Zero; Reposition(); }
@@ -204,7 +204,7 @@ namespace ShortcutOverlay
 
             if (groups.Count == 0)
             {
-                root.Children.Add(new TextBlock { Text = "Für diese Kombination sind keine Kürzel bekannt.", Foreground = t.Secondary, FontFamily = t.Font, FontSize = t.FontSize, Margin = new Thickness(0, 2, 0, 2) });
+                root.Children.Add(new TextBlock { Text = Lang.T("Für diese Kombination sind keine Kürzel bekannt."), Foreground = t.Secondary, FontFamily = t.Font, FontSize = t.FontSize, Margin = new Thickness(0, 2, 0, 2) });
             }
             else
             {
@@ -280,7 +280,7 @@ namespace ShortcutOverlay
             {
                 var outer = new StackPanel();
                 outer.Children.Add(panel);
-                outer.Children.Add(new TextBlock { Text = $"… und {hidden} weitere", Foreground = t.Secondary, FontFamily = t.Font, FontSize = t.FontSize - 1, Margin = new Thickness(0, 6, 0, 0) });
+                outer.Children.Add(new TextBlock { Text = Lang.T("… und {0} weitere", hidden), Foreground = t.Secondary, FontFamily = t.Font, FontSize = t.FontSize - 1, Margin = new Thickness(0, 6, 0, 0) });
                 return outer;
             }
             return panel;

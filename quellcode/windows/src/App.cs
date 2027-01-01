@@ -311,7 +311,7 @@ namespace ShortcutOverlay
         {
             if (overlay.IsDragMode) return;
             previewing = true;
-            overlay.ShowFor(mods, Collector.Build(mods, null, settings), "Vorschau · " + Theme.For(settings.Design).Name, settings, IntPtr.Zero);
+            overlay.ShowFor(mods, Collector.Build(mods, null, settings), Lang.T("Vorschau · {0}", Lang.T(Theme.For(settings.Design).Name)), settings, IntPtr.Zero);
             previewTimer.Stop(); previewTimer.Start();
         }
 

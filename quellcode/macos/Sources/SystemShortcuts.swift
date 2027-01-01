@@ -101,8 +101,8 @@ enum SystemShortcuts {
         func make(_ title: String, _ list: [(String, String, String)]) -> ShortcutSection? {
             let items = list
                 .filter { ModifierCombo(symbols: $0.0) == combo }
-                .map { ShortcutItem(key: $0.1, title: $0.2, modifiers: combo) }
-            return items.isEmpty ? nil : ShortcutSection(title: title, items: items)
+                .map { ShortcutItem(key: T($0.1), title: T($0.2), modifiers: combo) }
+            return items.isEmpty ? nil : ShortcutSection(title: T(title), items: items)
         }
         let hasTiling = ProcessInfo.processInfo.isOperatingSystemAtLeast(
             OperatingSystemVersion(majorVersion: 15, minorVersion: 0, patchVersion: 0))

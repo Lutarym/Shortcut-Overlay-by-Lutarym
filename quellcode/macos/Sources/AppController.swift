@@ -272,7 +272,7 @@ final class AppController: NSObject, NSApplicationDelegate {
         menu.addItem(makeItem("Über Shortcut Overlay …", #selector(showAbout)))
 
         if trusted {
-            let ok = NSMenuItem(title: "✓ Bedienungshilfen-Zugriff erteilt", action: nil, keyEquivalent: "")
+            let ok = NSMenuItem(title: T("✓ Bedienungshilfen-Zugriff erteilt"), action: nil, keyEquivalent: "")
             ok.isEnabled = false
             menu.addItem(ok)
         } else {
@@ -280,10 +280,10 @@ final class AppController: NSObject, NSApplicationDelegate {
         }
         menu.addItem(.separator())
 
-        let delayItem = NSMenuItem(title: "Verzögerung", action: nil, keyEquivalent: "")
+        let delayItem = NSMenuItem(title: T("Verzögerung"), action: nil, keyEquivalent: "")
         let delayMenu = NSMenu()
         for value in [0.0, 0.3, 0.6, 1.0, 1.5] {
-            let item = makeItem(value == 0 ? "Sofort" : String(format: "%.1f s", value), #selector(setDelay(_:)))
+            let item = makeItem(value == 0 ? "Sofort" : String(format: "%.1f s", locale: Locale(identifier: Lang.code), value), #selector(setDelay(_:)))
             item.representedObject = value
             item.state = abs(delay - value) < 0.01 ? .on : .off
             delayMenu.addItem(item)
@@ -291,7 +291,7 @@ final class AppController: NSObject, NSApplicationDelegate {
         delayItem.submenu = delayMenu
         menu.addItem(delayItem)
 
-        let positionItem = NSMenuItem(title: "Position", action: nil, keyEquivalent: "")
+        let positionItem = NSMenuItem(title: T("Position"), action: nil, keyEquivalent: "")
         let positionMenu = NSMenu()
         for pos in OverlayPosition.allCases where pos != .custom {
             let item = makeItem(pos.title, #selector(setPosition(_:)))
@@ -306,7 +306,7 @@ final class AppController: NSObject, NSApplicationDelegate {
         positionItem.submenu = positionMenu
         menu.addItem(positionItem)
 
-        let designItem = NSMenuItem(title: "Design", action: nil, keyEquivalent: "")
+        let designItem = NSMenuItem(title: T("Design"), action: nil, keyEquivalent: "")
         let designMenu = NSMenu()
         for theme in OverlayTheme.all {
             let item = makeItem(theme.name, #selector(setTheme(_:)))
@@ -332,7 +332,7 @@ final class AppController: NSObject, NSApplicationDelegate {
         case .enabled: login.state = .on
         case .requiresApproval:
             login.state = .mixed
-            login.title = "Beim Anmelden starten (Freigabe nötig …)"
+            login.title = T("Beim Anmelden starten (Freigabe nötig …)")
         case .disabled: login.state = .off
         }
         menu.addItem(login)
@@ -343,7 +343,7 @@ final class AppController: NSObject, NSApplicationDelegate {
     }
 
     private func makeItem(_ title: String, _ action: Selector, key: String = "") -> NSMenuItem {
-        let item = NSMenuItem(title: title, action: action, keyEquivalent: key)
+        let item = NSMenuItem(title: T(title), action: action, keyEquivalent: key)
         item.target = self
         return item
     }
@@ -408,12 +408,12 @@ final class AppController: NSObject, NSApplicationDelegate {
         do {
             try LoginItem.setEnabled(enabled)
         } catch {
-            showAlert("Autostart konnte nicht \(enabled ? "eingeschaltet" : "ausgeschaltet") werden.",
+            showAlert(T(enabled ? "Autostart konnte nicht eingeschaltet werden." : "Autostart konnte nicht ausgeschaltet werden."),
                       error.localizedDescription)
         }
         if enabled && LoginItem.state == .requiresApproval {
-            showAlert("Autostart muss noch freigegeben werden.",
-                      "Bitte unter Systemeinstellungen › Allgemein › Anmeldeobjekte „ShortcutOverlay“ erlauben.")
+            showAlert(T("Autostart muss noch freigegeben werden."),
+                      T("Bitte unter Systemeinstellungen › Allgemein › Anmeldeobjekte „ShortcutOverlay“ erlauben."))
             LoginItem.openSettings()
         }
         rebuildMenu()
@@ -424,10 +424,10 @@ final class AppController: NSObject, NSApplicationDelegate {
         guard !LoginItem.isEnabled else { return }
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
-        alert.messageText = "Shortcut Overlay beim Anmelden automatisch starten?"
-        alert.informativeText = "Du kannst das jederzeit im ⌘-Menü unter „Beim Anmelden starten“ ändern."
-        alert.addButton(withTitle: "Ja")
-        alert.addButton(withTitle: "Nein")
+        alert.messageText = T("Shortcut Overlay beim Anmelden automatisch starten?")
+        alert.informativeText = T("Du kannst das jederzeit im ⌘-Menü unter „Beim Anmelden starten“ ändern.")
+        alert.addButton(withTitle: T("Ja"))
+        alert.addButton(withTitle: T("Nein"))
         if alert.runModal() == .alertFirstButtonReturn {
             setLoginItem(true)
         }
