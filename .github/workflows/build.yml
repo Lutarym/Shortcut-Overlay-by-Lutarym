@@ -1,5 +1,7 @@
 # Baut den Windows-Installer und die Mac-App (Apple Silicon und Intel).
-# Bei einem Tag v* haengt er alle Dateien an das Release.
+# Steht auf main in quellcode/macos/Info.plist eine neue, hoehere Version, legt er
+# nach erfolgreichem Bau selbst das Release mit allen Dateien an.
+# Bei einem von Hand angelegten Tag v* haengt er die Dateien an dieses Release.
 name: Build
 
 on:
@@ -12,7 +14,31 @@ permissions:
   contents: write
 
 jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      neu: ${{ steps.v.outputs.neu }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Version aus Info.plist lesen
+        id: v
+        shell: bash
+        run: |
+          set -euo pipefail
+          V="$(python3 -c 'import plistlib; print(plistlib.load(open("quellcode/macos/Info.plist", "rb"))["CFBundleShortVersionString"])')"
+          [[ "$V" =~ ^[0-9]+(\.[0-9]+)+$ ]] || { echo "::error::Keine gültige Version in Info.plist: '$V'"; exit 1; }
+          LETZTE="$(git tag --list | sed -nE 's/^v?([0-9]+(\.[0-9]+)+)$/\1/p' | sort -V | tail -n 1)"
+          NEU=nein
+          if [ "$V" != "$LETZTE" ] && [ "$(printf '%s\n' "$LETZTE" "$V" | sort -V | tail -n 1)" = "$V" ]; then NEU=ja; fi
+          echo "Version $V, letztes Release $LETZTE, neu: $NEU"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "neu=$NEU" >> "$GITHUB_OUTPUT"
+
   windows:
+    needs: version
     runs-on: windows-latest
     defaults:
       run:
@@ -24,8 +50,10 @@ jobs:
           dotnet-version: '8.0.x'
       - name: Version bestimmen
         shell: bash
+        env:
+          PLIST_VERSION: ${{ needs.version.outputs.version }}
         run: |
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF#refs/tags/v}"; else V="1.0.0"; fi
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF#refs/tags/v}"; else V="$PLIST_VERSION"; fi
           # Der Installer braucht drei Stellen, aus v1.2 wird 1.2.0
           [[ "$V" =~ ^[0-9]+\.[0-9]+$ ]] && V="$V.0"
           echo "VERSION=$V" >> "$GITHUB_ENV"
@@ -66,3 +94,29 @@ jobs:
           files: |
             quellcode/macos/dist/*
             installer/mac/INSTALLATION.txt
+
+  release:
+    needs: [version, windows, macos]
+    if: github.ref == 'refs/heads/main' && needs.version.outputs.neu == 'ja'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      V: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          path: dateien
+          merge-multiple: true
+      - name: Release anlegen
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]; then
+            echo "::notice::Auf main liegt schon ein neuerer Stand, dessen Lauf entscheidet."; exit 0
+          fi
+          awk -v v="$V" '/^## /{an=($2==v || $2=="v" v)} an && !/^## /' quellcode/CHANGELOG.md > notizen.md
+          grep -q '[^[:space:]]' notizen.md || echo "Shortcut Overlay $V" > notizen.md
+          find dateien -type f
+          gh release create "v$V" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "v$V" \
+            --notes-file notizen.md dateien/* installer/mac/INSTALLATION.txt
